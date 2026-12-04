@@ -29,4 +29,5 @@
 - Sandra Barwick 1900 km mark: dates 16 Sep – 2 Oct 1991 (from elapsed time 16d 01:34:36)
 - Ages are computed from DOB, which removes the sheet's age errors (Mairer, Zaborskii)
 - Each distance mark is stored in the unit it was measured in (50 marks in miles); the other unit is converted and rounded down to 3 places. Where the sheet had both values typed, the measured unit was inferred from which value is the rounded-down conversion of the other
-- Still to resolve: Troxel 48h M65 (pending) — sheet has 344.303 km and 213.93 mi, which do not match; Tsai 19, 20, 26 and 38 days — sheet km and mi disagree by 9–59 m (kept in km, noted in marks.csv)
+- Troxel 48h M65 (pending): 344.303 km, as DUV gives it (the sheet's 213.93 mi was wrong)
+- Tsai's 3100-mile splits (2023) are all whole laps of 0.548406 mi (882.574 m). Where the sheet's km and mi disagreed, the lap count shows which was wrong: 19, 20 and 26 days — the miles are right (2329, 2449 and 3181 laps), the km were wrong; 38 days — the km are right (4678 laps), the miles were wrong. Aalto's 2015 splits are whole laps of 0.5488 mi

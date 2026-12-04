@@ -247,9 +247,9 @@ ns-17d,W,barwick-sandra,1240 mi,Initial,Y,NZL,"New York, USA",1991-09-16,1991-10
 ns-18d,M,aalto-pekka-ashprihanal,2236.282,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-01,road,,,,
 ns-18d,W,mairer-paula-surasa,1300 mi,Initial,Y,AUT,"New York, USA",2001-09-04,2001-09-22,road,,,,
 ns-19d,M,aalto-pekka-ashprihanal,1466.942 mi,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-02,road,,,,
-ns-19d,W,tsai-wen-ya,2055.454,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,"sheet also gives 1277.237 mi, which does not match"
+ns-19d,W,tsai-wen-ya,1277.237 mi,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-20d,M,aalto-pekka-ashprihanal,1538.286 mi,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-03,road,,,,
-ns-20d,W,tsai-wen-ya,2161.365,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,"sheet also gives 1343.046 mi, which does not match"
+ns-20d,W,tsai-wen-ya,1343.046 mi,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-21d,M,aalto-pekka-ashprihanal,1613.472 mi,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-04,road,,,,
 ns-21d,W,tsai-wen-ya,1410.500 mi,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-22d,M,aalto-pekka-ashprihanal,1691.401 mi,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-05,road,,,,
@@ -261,7 +261,7 @@ ns-24d,W,tsai-wen-ya,1609.571 mi,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-2
 ns-25d,M,aalto-pekka-ashprihanal,3092.994,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-08,road,,,,
 ns-25d,W,tsai-wen-ya,1676.477 mi,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-26d,M,aalto-pekka-ashprihanal,1997.632 mi,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-09,road,,,,
-ns-26d,W,tsai-wen-ya,2807.457,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,"sheet also gives 1744.479 mi, which does not match"
+ns-26d,W,tsai-wen-ya,1744.479 mi,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-27d,M,aalto-pekka-ashprihanal,3339.409,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-10,road,,,,
 ns-27d,W,tsai-wen-ya,2916.024,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-28d,M,aalto-pekka-ashprihanal,3463.941,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-11,road,,,,
@@ -285,7 +285,7 @@ ns-36d,W,tsai-wen-ya,2427.793 mi,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-2
 ns-37d,M,aalto-pekka-ashprihanal,2831.259 mi,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-20,road,,,,
 ns-37d,W,tsai-wen-ya,2496.344 mi,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-38d,M,aalto-pekka-ashprihanal,4673.936,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-21,road,,,,
-ns-38d,W,tsai-wen-ya,4128.680,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,"sheet also gives 2565.433 mi, which does not match"
+ns-38d,W,tsai-wen-ya,4128.680,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-39d,M,aalto-pekka-ashprihanal,4796.702,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-22,road,,,,
 ns-39d,W,tsai-wen-ya,4239.885,GOMU,Y,TPE,"New York, USA",2023-08-30,2023-10-20,road,,,,
 ns-40d,M,aalto-pekka-ashprihanal,4921.234,Initial,Y,FIN,"New York, USA",2015-06-14,2015-07-23,road,,,,
