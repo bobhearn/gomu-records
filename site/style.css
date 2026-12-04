@@ -16,10 +16,37 @@ a{color:inherit}
 /* top bar */
 .top{background:var(--bar);color:var(--bar-ink);position:sticky;top:0;z-index:5;border-bottom:4px solid var(--barline)}
 .top-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:10px max(4vw,16px)}
-.brand{font:600 24px/1 var(--hfont);text-decoration:none;letter-spacing:.01em}
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{height:40px;width:auto;background:#fff;border-radius:3px;padding:2px 4px;box-sizing:content-box}
-.brand span{font-weight:500;opacity:.9}
+.sect{font:600 22px/1 var(--hfont);letter-spacing:.01em;white-space:nowrap}
+/* gomu.org site bar */
+.site{background:var(--bg);border-bottom:1px solid var(--rule);position:relative;z-index:6}
+.site-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px 24px;padding:8px max(4vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand img{height:40px;width:auto}
+.brand span{font:500 17px/1.15 var(--hfont);max-width:20em}
+#sitenav>ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+#sitenav li{position:relative}
+#sitenav>ul>li{display:flex;align-items:center}
+#sitenav a{display:block;text-decoration:none;color:var(--ink);padding:9px 10px;font:500 15px/1.2 var(--hfont);border-radius:4px;white-space:nowrap}
+#sitenav a:hover{background:var(--hit)}
+.sub-btn{width:22px;height:30px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0;margin-left:-6px}
+.sub-btn::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
+#sitenav li ul{display:none;position:absolute;top:100%;right:0;min-width:300px;list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--rule);border-radius:6px;box-shadow:0 10px 28px rgb(0 0 0/.18)}
+#sitenav li ul a{white-space:normal;font:14px/1.3 var(--bfont);padding:7px 10px}
+#sitenav li:hover>ul,#sitenav li:focus-within>ul,#sitenav li.open>ul{display:block}
+.menu-btn{display:none;font:500 15px var(--hfont);padding:8px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+@media(max-width:960px){
+  .brand span{display:none}
+  .menu-btn{display:block}
+  #sitenav{display:none;flex-basis:100%}
+  #sitenav.open{display:block}
+  #sitenav>ul{flex-direction:column;gap:0}
+  #sitenav>ul>li{flex-wrap:wrap}
+  #sitenav>ul>li>a{flex:1}
+  .sub-btn{width:44px;height:40px}
+  #sitenav li ul{position:static;box-shadow:none;border:0;border-left:3px solid var(--rule);border-radius:0;margin:0 0 6px 10px;min-width:0;flex-basis:100%}
+  #sitenav li:hover>ul,#sitenav li:focus-within>ul{display:none}
+  #sitenav li.open>ul{display:block}
+}
 .tabs{display:flex;gap:2px}
 .tabs a{font:500 17px/1 var(--hfont);text-transform:uppercase;text-decoration:none;padding:8px 12px;border-bottom:3px solid transparent;opacity:.85}
 .tabs a:hover{opacity:1}
@@ -113,7 +140,7 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 :root[data-style=clean]{--bar:#fff;--bar-ink:#111;--barline:#111;--blue:#1d4f91;--tM:#fff;--tW:#fff;--rM:#fff;--rW:#fff;--frame:0;--stripe:#f6f6f6;--headbg:#fff;--hfont:Montserrat,Helvetica,sans-serif;--hit:#eef2f8}
 :root[data-style=clean] .top{border-bottom-width:2px}
 :root[data-style=clean] .search input{border:1px solid #bbb}
-:root[data-style=clean] .brand,:root[data-style=clean] .tabs a{font-weight:700;font-size:16px}
+:root[data-style=clean] .sect,:root[data-style=clean] .tabs a{font-weight:700;font-size:16px}
 :root[data-style=clean] h1{font-weight:700;letter-spacing:-.02em}
 :root[data-style=clean] .rec tr.ttl th{border-bottom:2px solid #111;padding-left:0}
 :root[data-style=clean] .rec tr.ttl span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:9px;background:#1d4f91;vertical-align:1px}
@@ -135,7 +162,7 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 @media print{
   @page{size:A4 landscape}
   body{background:#fff;color:#000;font-size:9pt}
-  .top,.index,.lede,#hits{display:none}
+  .site,.top,.index,.lede,#hits{display:none}
   .hero{min-height:0;background:none!important;margin:0}
   .hero::before{display:none}
   .hero h1{color:#000;padding:0;text-shadow:none}

@@ -7,13 +7,20 @@
 <title>GOMU World Records</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9991df0a93">
+<link rel="stylesheet" href="style.css?v=6f7fc11360">
 <script>{ const s = new URLSearchParams(location.search).get("style"); if (/^(iau|gomu|track|clean)$/.test(s || "")) document.documentElement.dataset.style = s; }</script>
 </head>
 <body>
-<header class="top">
+<header class="site">
+  <div class="site-in">
+    <a class="brand" href="https://www.gomu.org/home"><img src="img/logo-header.jpg" alt="GOMU" width="93" height="40"><span>Global Organization of Multi-Day Ultramarathoners</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="sitenav">Menu</button>
+    <nav id="sitenav" aria-label="GOMU site"></nav>
+  </div>
+</header>
+<div class="top">
   <div class="top-in">
-    <a class="brand" href="#standard"><img src="img/logo-header.jpg" alt="GOMU" width="93" height="40"><span>World Records</span></a>
+    <span class="sect">World Records</span>
     <nav class="tabs" aria-label="Record lists">
       <a href="#standard" data-tab="standard">Standard records</a>
       <a href="#nonstandard" data-tab="nonstandard">Non-standard marks</a>
@@ -24,13 +31,14 @@
       <ul id="hits" hidden></ul>
     </div>
   </div>
-</header>
+</div>
 <main id="app" class="wrap"><p>Loading records…</p></main>
 <footer class="wrap foot">
   <p>Global Organization of Multi-Day Ultramarathoners. <span id="updated"></span></p>
-  <p class="legend"><b>Initial</b> on GOMU's initial record list · <b>GOMU</b> ratified by GOMU · <b>IAU</b> ratified by IAU · <b>Pending</b> application under review · <b>split</b> intermediate mark from a longer race</p>
+  <p class="legend"><b>Initial</b> best mark known before GOMU began keeping records · <b>GOMU</b> ratified by GOMU · <b>IAU</b> ratified by IAU · <b>Pending</b> application under review · <b>split</b> intermediate mark from a longer race</p>
 </footer>
+<script src="menu.js" charset="utf-8"></script>
 <script src="data.js?v=b4ef2cab12" charset="utf-8"></script>
-<script src="app.js?v=b1a6340ab2" charset="utf-8"></script>
+<script src="app.js?v=60f69af4b9" charset="utf-8"></script>
 </body>
 </html>

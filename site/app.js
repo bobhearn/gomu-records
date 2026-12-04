@@ -170,6 +170,20 @@ function route() {
   if (!/^(std|ns)-/.test(h)) window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
+/* ---------- gomu.org menu ---------- */
+{
+  const nav = document.getElementById('sitenav'), btn = document.querySelector('.menu-btn');
+  nav.innerHTML = '<ul>' + (window.GOMU_MENU || []).map(([t, h, sub]) => `<li${sub ? ' class="has-sub"' : ''}><a href="${esc(h)}">${esc(t)}</a>` +
+    (sub ? `<button class="sub-btn" aria-label="${esc(t)} submenu" aria-expanded="false"></button><ul>` + sub.map(([t2, h2]) => `<li><a href="${esc(h2)}">${esc(t2)}</a></li>`).join('') + '</ul>' : '') + '</li>').join('') + '</ul>';
+  btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  nav.addEventListener('click', e => {
+    const b = e.target.closest('.sub-btn');
+    if (b) { const li = b.parentElement; const o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); return; }
+    if (e.target.closest('a[href^="#"]')) { nav.classList.remove('open'); nav.querySelectorAll('li.open').forEach(li => li.classList.remove('open')); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#sitenav')) nav.querySelectorAll('li.open').forEach(li => li.classList.remove('open')); });
+}
+
 /* ---------- style comparison bar (only with ?style=) ---------- */
 const STYLES = [['iau', 'IAU (current)'], ['gomu', 'GOMU'], ['track', 'Track'], ['clean', 'Clean']];
 const cur = document.documentElement.dataset.style;
