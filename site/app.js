@@ -1,0 +1,201 @@
+{
+const D = window.GOMU;
+const F = Object.fromEntries(D.formats.map(f => [f.id, f]));
+const A = D.athletes, M = D.marks;
+const app = document.getElementById('app');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SEX = {W: 'Women', M: 'Men'};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const pd = s => s ? {y: +s.slice(0,4), m: +s.slice(5,7) - 1, d: +s.slice(8,10)} : null;
+
+function dates(m) {
+  const a = pd(m.start), b = pd(m.end);
+  if (!a) return '';
+  if (!b) return `${a.d} ${MON[a.m]} ${a.y}`;
+  if (a.y !== b.y) return `${a.d} ${MON[a.m]} ${a.y} – ${b.d} ${MON[b.m]} ${b.y}`;
+  if (a.m !== b.m) return `${a.d} ${MON[a.m]} – ${b.d} ${MON[b.m]} ${a.y}`;
+  return a.d === b.d ? `${a.d} ${MON[a.m]} ${a.y}` : `${a.d}–${b.d} ${MON[a.m]} ${a.y}`;
+}
+const born = a => a.dob ? (a.dob.length === 4 ? a.dob : (p => `${p.d} ${MON[p.m]} ${p.y}`)(pd(a.dob))) : '';
+const catLabel = (f, sex, cat) => cat === 'overall'
+  ? (f.kind === 'standard' ? `${f.ratified_by} ${f.overall_label}` : 'WR')
+  : `${sex}${cat}`;
+const progHref = (fid, sex, cat) => `#prog-${fid}-${sex}-${cat}`;
+const athLink = id => `<a href="#athlete-${esc(id)}">${esc(A[id].name)}</a>`;
+const status = m => `<span class="st ${esc(m.status)}">${esc(m.status)}</span>`;
+const surface = m => `${esc(m.surface || '')}${m.split ? ' <span class="split">split</span>' : ''}`;
+const markCells = (f, m) => f.measure === 'distance'
+  ? `<td class="n">${esc(m.km)}</td><td class="n">${esc(m.mi)}</td>`
+  : `<td class="n">${esc(m.time)}</td>`;
+const markHead = f => f.measure === 'distance' ? '<th class="n">km</th><th class="n">mi</th>' : '<th class="n">Time</th>';
+const markText = (f, m) => f.measure === 'distance' ? `${m.km} km` : m.time;
+const wrap = (t, title, note = '', cls = '') => `<div class="scroll"><table class="rec ${cls}">${t.replace('<thead>', `<thead><tr class="ttl"><th colspan="20"><span>${title}</span>${note ? `<small>${note}</small>` : ''}</th></tr>`)}</table></div>`;
+
+/* ---------- standard records ---------- */
+function stdTable(f, sex) {
+  const rows = D.tables[`${f.id}/${sex}`];
+  if (!rows) return '';
+  let body = '';
+  for (const r of rows) {
+    const lab = catLabel(f, sex, r.cat);
+    const ovr = r.cat === 'overall' ? ' ovr' : '';
+    const cat = `<td class="cat"><a href="${progHref(f.id, sex, r.cat)}" title="Record progression">${esc(lab)}</a></td>`;
+    if (!r.current.length) {
+      body += `<tr class="none${ovr}">${cat}<td colspan="${f.measure === 'distance' ? 10 : 9}">No record</td></tr>`;
+    }
+    for (const id of r.current) body += stdRow(f, M[id], cat, ovr);
+    for (const id of r.pending) body += stdRow(f, M[id], `<td class="cat">${esc(lab)}</td>`, ' pend');
+  }
+  const note = (f.ratified_by === 'IAU' ? 'GOMU follows IAU ratification' : 'Ratified by GOMU') + (f.age_groups === 'Y' ? '' : ' · no age-group records');
+  return `<div class="anchor" id="std-${f.id}-${sex}"></div>` + wrap(`<thead><tr><th>Category</th>${markHead(f)}<th>Athlete</th><th>Nat.</th><th>Born</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
+    `<a href="${progHref(f.id, sex, 'overall')}">${esc(f.name)} ${SEX[sex]}</a>`, note, sex);
+}
+function stdRow(f, m, cat, cls) {
+  const a = A[m.a];
+  return `<tr class="${cls}">${cat}${markCells(f, m)}<td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="nw">${esc(born(a))}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+}
+function standard(jump) {
+  const fs = D.formats.filter(f => f.kind === 'standard');
+  const idx = ['Time', 'Distance'].map(g => `<span><b>${g === 'Time' ? 'Timed' : 'Distance'}</b> ${fs.filter(f => f.group === g).map(f => `<a href="#std-${f.id}">${esc(f.name)}</a>`).join(' · ')}</span>`).join('');
+  app.innerHTML = `<h1>Standard multi-day world records</h1>
+  <p class="lede">Overall and age-group records for each standard format. Click a category for its record progression, or an athlete for all their marks.</p>
+  <p class="printonly">Updated ${esc(D.updated)}.</p>
+  <nav class="index">${idx}</nav>` +
+  fs.map(f => `<section class="fmt" id="std-${f.id}">${stdTable(f, 'W')}${stdTable(f, 'M')}</section>`).join('');
+  if (jump) document.getElementById(jump)?.scrollIntoView();
+}
+
+/* ---------- non-standard marks ---------- */
+function nonstandard(jump) {
+  const fs = D.formats.filter(f => f.kind === 'nonstandard');
+  const groups = ['Days', 'Miles', 'Kilometers'];
+  app.innerHTML = `<h1>Non-standard multi-day marks</h1>
+  <p class="lede">Best marks at every day, every 100 miles and every 100 km not covered by a standard record. Click a sex label for that mark's progression.</p>
+  <p class="printonly">Updated ${esc(D.updated)}.</p>
+  <nav class="index">${groups.map(g => `<a href="#ns-${g.toLowerCase()}">${g}</a>`).join('')}</nav>` +
+  groups.map(g => {
+    const gf = fs.filter(f => f.group === g);
+    const meas = gf[0].measure;
+    let body = '';
+    gf.forEach((f, k) => {
+      const rs = ['M', 'W'].flatMap(sex => (D.tables[`${f.id}/${sex}`] || []).flatMap(r =>
+        [...r.current.map(id => [sex, M[id], '']), ...r.pending.map(id => [sex, M[id], ' pend'])]));
+      rs.forEach(([sex, m, cls], i) => {
+        body += `<tr class="s${sex}${cls}${i === 0 ? ' grp' : ''}"${i === 0 ? ` id="${f.id}"` : ''}>${i === 0 ? `<td class="cat" rowspan="${rs.length}">${esc(f.name)}</td>` : ''}
+          <td><a href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m)}
+          <td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+      });
+    });
+    return `<section class="fmt" id="ns-${g.toLowerCase()}">` +
+      wrap(`<thead><tr><th>Mark at</th><th></th>${markHead(gf[0])}<th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
+        `Marks at every ${g === 'Days' ? 'day' : g === 'Miles' ? '100 miles' : '100 km'}`, 'Ratified by GOMU', 'grouped') + '</section>';
+  }).join('');
+  if (jump) document.getElementById(jump)?.scrollIntoView();
+}
+
+/* ---------- athlete ---------- */
+function athlete(id) {
+  const a = A[id];
+  if (!a) return notFound();
+  const ms = a.marks.map(i => M[i]).sort((x, y) => F[x.f].order - F[y.f].order || (x.start || '').localeCompare(y.start || ''));
+  const held = ms.reduce((n, m) => n + (m.holds ? m.holds.length : 0), 0);
+  const countries = [...new Set(ms.map(m => m.country))].join(', ');
+  const rows = ms.map(m => {
+    const f = F[m.f];
+    const cats = [];
+    if (m.overall) cats.push('overall');
+    if (f.age_groups === 'Y' && m.ag != null) cats.push(String(m.ag));
+    const holds = new Set((m.holds || []).map(h => h.split('/')[2]));
+    const catHtml = m.status === 'Pending' ? '<span class="mute">pending</span>' :
+      cats.map(c => holds.has(c) ? `<a class="held" href="${progHref(m.f, m.sex, c)}">${esc(catLabel(f, m.sex, c))}</a>` :
+        `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(catLabel(f, m.sex, c))}</a>`).join(' ');
+    const fmtHref = f.kind === 'standard' ? `#std-${f.id}-${m.sex}` : `#${f.id}`;
+    return `<tr class="${m.status === 'Pending' ? 'pend' : ''}"><td class="nw fmtl"><a href="${fmtHref}" title="Current records for this format">${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)}</a></td><td class="nw">${catHtml}</td>
+      <td class="n">${esc(markText(f, m))}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+  }).join('');
+  const duvIds = (a.duv || '').split(/\s+/).filter(Boolean);
+  const duv = duvIds.length ? duvIds.map((d, i) => `<a href="https://statistik.d-u-v.org/getresultperson.php?runner=${encodeURIComponent(d)}" target="_blank" rel="noopener">${i ? 'DUV (second entry)' : 'DUV results'} ↗</a>`).join('') : '<span>DUV profile not yet linked</span>';
+  app.innerHTML = `<p class="crumb"><a href="#standard">Records</a></p>
+  <div class="head"><h1>${esc(a.name)}</h1><div><div class="big">${held}</div><div class="mute">current record${held === 1 ? '' : 's'}</div></div></div>
+  <p class="facts"><span><b>${esc(countries || a.country)}</b></span><span>${SEX[a.sex]}</span>${a.dob ? `<span>Born <b>${esc(born(a))}</b></span>` : ''}${duv}</p>
+  <section class="fmt">` +
+  wrap(`<thead><tr><th>Format</th><th>Records</th><th class="n">Mark</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`,
+    'Marks', 'bold = current record · plain = superseded', a.sex) + '</section>';
+}
+
+/* ---------- progression ---------- */
+function progression(fid, sex, cat) {
+  const f = F[fid], ids = D.progressions[`${fid}/${sex}/${cat}`];
+  if (!f) return notFound();
+  const list = (ids || []).map(i => M[i]);
+  const back = f.kind === 'standard' ? `#std-${fid}` : `#ns-${f.group.toLowerCase()}`;
+  const others = f.kind === 'standard' ? (D.tables[`${fid}/${sex}`] || []).map(r =>
+    r.cat === cat ? `<b>${esc(catLabel(f, sex, r.cat))}</b>` : `<a href="${progHref(fid, sex, r.cat)}">${esc(catLabel(f, sex, r.cat))}</a>`).join(' · ') : '';
+  const other = sex === 'W' ? 'M' : 'W';
+  const cur = list[list.length - 1];
+  const rows = list.slice().reverse().map((m, i, arr) => {
+    const prev = arr[i + 1];
+    let imp = '';
+    if (prev) imp = f.measure === 'distance' ? `+${(m.km - prev.km).toFixed(3)} km` : `−${dur(secs(prev.time) - secs(m.time))}`;
+    return `<tr class="${i === 0 ? 'ovr' : ''}"><td class="nw">${esc(dates(m))}</td><td class="n">${esc(markText(f, m))}</td><td class="n mute">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td>${status(m)}</td></tr>`;
+  }).join('');
+  app.innerHTML = `<p class="crumb"><a href="${back}">${f.kind === 'standard' ? 'Standard records' : 'Non-standard marks'}</a></p>
+  <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>
+  ${cur ? `<div><div class="big">${esc(markText(f, cur))}</div><div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
+  <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a></p>
+  <p class="note">Progression of ratified records entered so far, newest first. Earlier history has not been added yet for most categories.</p>` +
+  (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th><th class="n">Mark</th><th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`, 'Record progression', 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
+}
+const secs = t => { const m = t.match(/(?:(\d+)d )?(\d+):(\d+):(\d+)/); return ((+(m[1] || 0) * 24 + +m[2]) * 60 + +m[3]) * 60 + +m[4]; };
+const dur = s => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (d ? d + 'd ' : '') + [h, m, x].map(v => String(v).padStart(2, '0')).join(':'); };
+
+function notFound() { app.innerHTML = '<h1>Not found</h1><p><a href="#standard">Back to the records</a></p>'; }
+
+/* ---------- routing ---------- */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)) || 'standard';
+  let m, tab = 'standard';
+  if (h === 'standard') standard();
+  else if ((m = h.match(/^std-(.+)$/))) standard(h);
+  else if (h === 'nonstandard') { tab = 'nonstandard'; nonstandard(); }
+  else if ((m = h.match(/^ns-(days|miles|kilometers)$/))) { tab = 'nonstandard'; nonstandard(h); }
+  else if (/^ns-\d+(d|mi|km)$/.test(h) && F[h]) { tab = 'nonstandard'; nonstandard(h); }
+  else if ((m = h.match(/^athlete-(.+)$/))) { tab = ''; athlete(m[1]); }
+  else if ((m = h.match(/^prog-(.+)-([WM])-(overall|\d+)$/))) { tab = F[m[1]]?.kind === 'nonstandard' ? 'nonstandard' : 'standard'; progression(m[1], m[2], m[3]); }
+  else notFound();
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  if (!/^(std|ns)-/.test(h)) window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+document.getElementById('updated').textContent = `Updated ${D.updated}.`;
+route();
+
+/* ---------- search ---------- */
+const q = document.getElementById('q'), hits = document.getElementById('hits');
+const idx = Object.entries(A).map(([id, a]) => ({id, a, t: fold(a.name).split(/[^a-z0-9]+/).filter(Boolean)}));
+let sel = 0;
+function search() {
+  const terms = fold(q.value).split(/[^a-z0-9]+/).filter(Boolean);
+  if (!terms.length) { hits.hidden = true; return; }
+  const res = idx.filter(x => terms.every(t => x.t.some(w => w.startsWith(t)))).slice(0, 12);
+  sel = 0;
+  hits.innerHTML = res.length ? res.map((x, i) => `<li><a href="#athlete-${esc(x.id)}" class="${i ? '' : 'sel'}"><span>${esc(x.a.name)}</span><small>${esc(x.a.country)} · ${x.a.marks.length} mark${x.a.marks.length === 1 ? '' : 's'}</small></a></li>`).join('')
+    : '<li><a><span class="mute">No athlete found</span></a></li>';
+  hits.hidden = false;
+}
+q.addEventListener('input', search);
+q.addEventListener('keydown', e => {
+  const as = [...hits.querySelectorAll('a[href]')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!as.length) return;
+    sel = (sel + (e.key === 'ArrowDown' ? 1 : as.length - 1)) % as.length;
+    as.forEach((a, i) => a.classList.toggle('sel', i === sel));
+  } else if (e.key === 'Enter' && as[sel]) { location.hash = as[sel].getAttribute('href'); q.value = ''; hits.hidden = true; q.blur(); }
+  else if (e.key === 'Escape') { hits.hidden = true; }
+});
+hits.addEventListener('click', e => { if (e.target.closest('a[href]')) { q.value = ''; hits.hidden = true; } });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) hits.hidden = true; });
+}

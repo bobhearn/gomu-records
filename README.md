@@ -1,0 +1,43 @@
+# GOMU records
+
+The records live in three CSV files; everything on the website is generated from them.
+
+| File | One row per | Notes |
+|---|---|---|
+| `data/athletes.csv` | athlete | `id` is used in marks.csv. `duv_id` is the number in a DUV `getresultperson.php?runner=` link; if DUV has the athlete twice (as with Kouros, listed under GRE and AUS), give both separated by a space. |
+| `data/marks.csv` | ratified (or pending) mark | Never delete a superseded record: add the new one and the old one moves into the progression. |
+| `data/formats.csv` | format / checkpoint | Standard formats and every non-standard checkpoint. `ratified_by` = IAU for formats where GOMU follows IAU; `age_groups` = N for formats without age-group records (currently 500 mi and 500 km). To drop a format entirely, delete its line and its marks. |
+
+## Adding a record
+
+Add one line to `marks.csv`:
+
+- `format` — e.g. `6d`, `1000mi`, `ns-7d`, `ns-700mi`, `ns-1100km`
+- `sex` — `W` or `M`; `athlete` — an id from athletes.csv (add the athlete first if new)
+- `mark` — km for timed formats (`436.371`, or `807 mi` if measured in miles); time for distance formats (`10d 10:30:36`)
+- `status` — `Initial`, `GOMU`, `IAU` or `Pending`
+- `overall` — `Y` if it is (or was) an overall record. Age-group records need nothing extra: the age group comes from the athlete's date of birth and the start date.
+- `country` (at the time of the race), `venue`, `start`, `end` (YYYY-MM-DD), `surface` (road/track/indoor), `split` (`Y` for an intermediate mark in a longer race)
+- optional: `duv_event`, `ratified` (date), `notes`
+
+One line covers every table the mark belongs in: a 46-year-old's world record is automatically also the W45 record.
+To ratify a pending mark, change `Pending` to `GOMU`.
+
+## Building
+
+    python3 scripts/build.py     # checks the data, writes site/data.js and build_report.md
+
+Then open `site/index.html` to preview (it works straight from the folder; no server needed).
+To print or save a PDF, use the browser's Print on the Standard or Non-standard page. Pushing to `main` on GitHub builds and publishes the site automatically
+(Settings → Pages → Source: GitHub Actions).
+
+## IAU check
+
+    python scripts/iau_check.py
+
+Compares IAU's 48h and 6-day records with ours and lists differences. It also runs every Monday on GitHub;
+a failed run means there is something to review.
+
+## Links into the site
+
+`#standard`, `#std-6d`, `#nonstandard`, `#ns-miles`, `#athlete-rex-stine`, `#prog-48h-W-overall`, `#prog-6d-M-60`

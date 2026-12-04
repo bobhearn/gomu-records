@@ -1,0 +1,109 @@
+/* VOICE work: an official record book in the IAU records-page style
+   IDEA IAU's records tables: light-blue sheets, 3px dark-blue frame, warm-grey stripes, title inside the frame
+   PICTURE the record tables themselves, full width, every name and category a link
+   COLOUR white page, IAU dark blue #236fa1 frame and bar, light blue #c2e0f4, warm grey #f0eeec stripes
+   TYPE Barlow Condensed (bar, headings) + Montserrat (tables, text)
+   LAYOUT blue bar with tabs and search; title + format index; tables stacked full width; phone scrolls tables sideways */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5d6670;--blue:#236fa1;--bar:#236fa1;--sky:#c2e0f4;--green:#bfedd2;--stripe:#f0eeec;--rule:#d8d4cf;--pend:#6a7178;--hit:#e3f1fb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1720;--ink:#e8edf2;--mute:#98a4b0;--blue:#4b9bd1;--bar:#123a57;--sky:#16324a;--green:#17402c;--stripe:#1c242d;--rule:#2a3644;--pend:#8e9aa6;--hit:#1d3c57}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1720;--ink:#e8edf2;--mute:#98a4b0;--blue:#4b9bd1;--bar:#123a57;--sky:#16324a;--green:#17402c;--stripe:#1c242d;--rule:#2a3644;--pend:#8e9aa6;--hit:#1d3c57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,Helvetica,Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+
+/* top bar */
+.top{background:var(--bar);color:#fff;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--sky)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:10px max(4vw,16px)}
+.brand{font:600 24px/1 "Barlow Condensed",Helvetica,sans-serif;text-decoration:none;letter-spacing:.01em}
+.brand span{font-weight:500;opacity:.8}
+.tabs{display:flex;gap:2px}
+.tabs a{font:500 17px/1 "Barlow Condensed",Helvetica,sans-serif;text-transform:uppercase;text-decoration:none;padding:8px 12px;border-bottom:3px solid transparent;opacity:.85}
+.tabs a:hover{opacity:1}
+.tabs a.on{border-bottom-color:#fff;opacity:1}
+.search{position:relative;margin-left:auto;flex:0 1 280px}
+.search input{width:100%;font:inherit;font-size:16px;padding:7px 12px;border-radius:4px;border:0;background:#fff;color:#111}
+#hits{position:absolute;right:0;left:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--bg);color:var(--ink);border:2px solid var(--blue);border-radius:4px;box-shadow:0 6px 18px rgb(0 0 0/.2);max-height:60vh;overflow:auto}
+#hits a{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;text-decoration:none}
+#hits a:hover,#hits a.sel{background:var(--hit)}
+#hits small{color:var(--mute)}
+
+/* page heads */
+h1{font:500 clamp(34px,4.5vw,48px)/1.05 "Barlow Condensed",Helvetica,sans-serif;letter-spacing:-.005em;margin:28px 0 8px;color:var(--ink)}
+.lede{color:var(--mute);margin:0 0 16px;max-width:75ch}
+.index{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 24px;padding:10px 0;border-block:1px solid var(--rule)}
+.index b{font-weight:600;margin-right:4px;color:var(--mute)}
+.index a{color:var(--blue);text-decoration:none;font-weight:500;white-space:nowrap}
+.index a:hover{text-decoration:underline}
+section.fmt{scroll-margin-top:76px;margin-bottom:26px}
+.anchor{scroll-margin-top:76px}
+.rec tr[id]{scroll-margin-top:90px}
+.rec td.fmtl a{text-decoration:none}
+.rec td.fmtl a:hover{color:var(--blue);text-decoration:underline}
+
+/* the IAU-style record table */
+.scroll{overflow-x:auto;margin-bottom:22px}
+table.rec{border-collapse:collapse;width:100%;background:var(--sky);border:3px solid var(--blue);font-size:14px}
+table.rec tbody tr:nth-child(even){background:var(--stripe)}
+table.rec.W{background:var(--green)}
+table.rec.grouped tbody tr.sM{background:var(--sky)}
+table.rec.grouped tbody tr.sW{background:var(--green)}
+.rec.grouped tr.grp td{border-top:2px solid var(--blue)}
+.rec.grouped td.cat{background:var(--stripe)}
+.rec tr.ttl th{padding:10px 10px 8px;border:0;text-align:left;white-space:normal}
+.rec tr.ttl span{font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.rec tr.ttl a{text-decoration:none}
+.rec tr.ttl a:hover{color:var(--blue)}
+.rec tr.ttl small{float:right;font-size:13px;font-weight:500;color:var(--mute);margin-top:10px}
+.rec thead tr:not(.ttl) th{background:var(--stripe);text-align:left;font-weight:600;font-size:13px;padding:7px 10px;white-space:nowrap;color:var(--ink)}
+.rec td{padding:7px 10px;vertical-align:top}
+.rec td.n,.rec th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec td.nw{white-space:nowrap}
+.rec td.cat{font-weight:600;white-space:nowrap}
+.rec td.cat a,.rec td a[title]{color:var(--blue);text-decoration:none}
+.rec td.cat a:hover,.rec td a[title]:hover{text-decoration:underline}
+.rec td.ath a{text-decoration:none;font-weight:500}
+.rec td.ath a:hover{color:var(--blue);text-decoration:underline}
+.rec tr.ovr td{font-weight:700}
+.rec tr.ovr td.ath a{font-weight:700}
+.rec tr.pend td{font-style:italic;color:var(--pend)}
+.rec tr.pend td.cat{font-weight:500}
+.rec tr.pend td.ath a{font-weight:400}
+.rec tr.none td{color:var(--mute)}
+.rec a.held{color:var(--blue);font-weight:700;text-decoration:none;margin-right:6px}
+.rec a.old{color:var(--mute);text-decoration:none;margin-right:6px}
+.rec a.held:hover,.rec a.old:hover{text-decoration:underline}
+.st{font-size:13px;font-style:normal;white-space:nowrap}
+.st.GOMU{color:var(--blue);font-weight:600}
+.st.Pending{font-style:italic}
+.split{font-size:12px;color:var(--mute)}
+.mute{color:var(--mute)}
+
+/* athlete and progression pages */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 20px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+.facts a{color:var(--blue)}
+.big{font:600 clamp(34px,4.5vw,46px)/1 "Barlow Condensed",Helvetica,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.crumb{margin:22px 0 0;font-size:14px}
+.crumb a{color:var(--blue)}
+.note{background:var(--sky);border-left:4px solid var(--blue);padding:9px 14px;font-size:14px;margin:0 0 18px}
+.foot{padding-block:18px 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+.legend b{color:var(--ink);font-weight:600}
+.printonly{display:none}
+@media(max-width:600px){table.rec{font-size:13px}.rec td,.rec th{padding:5px 6px}.rec tr.ttl span{font-size:20px}.rec tr.ttl small{float:none;display:block;margin:2px 0 0}.search{flex-basis:100%}}
+@media print{
+  @page{size:A4 landscape}
+  body{background:#fff;color:#000;font-size:9pt}
+  .top,.index,.lede,#hits{display:none}
+  .printonly{display:block;margin:0 0 8pt;color:#444}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:20pt;margin:0 0 4pt}
+  section.fmt{margin:0 0 8pt}
+  .scroll{overflow:visible;break-inside:avoid;margin-bottom:8pt}
+  table.rec{font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rec td,.rec th{padding:2pt 4pt}
+  .rec tr.ttl span{font-size:12pt}
+  a{text-decoration:none!important;color:#000!important}
+}

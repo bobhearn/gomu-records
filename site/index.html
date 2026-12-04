@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>GOMU World Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#standard">GOMU <span>World Records</span></a>
+    <nav class="tabs" aria-label="Record lists">
+      <a href="#standard" data-tab="standard">Standard records</a>
+      <a href="#nonstandard" data-tab="nonstandard">Non-standard marks</a>
+    </nav>
+    <div class="search">
+      <label for="q" class="sr">Find an athlete</label>
+      <input id="q" type="search" placeholder="Find an athlete" autocomplete="off">
+      <ul id="hits" hidden></ul>
+    </div>
+  </div>
+</header>
+<main id="app" class="wrap"><p>Loading records…</p></main>
+<footer class="wrap foot">
+  <p>Global Organization of Multi-Day Ultramarathoners. <span id="updated"></span></p>
+  <p class="legend"><b>Initial</b> on GOMU's initial record list · <b>GOMU</b> ratified by GOMU · <b>IAU</b> ratified by IAU · <b>Pending</b> application under review · <b>split</b> intermediate mark from a longer race</p>
+</footer>
+<script src="data.js" charset="utf-8"></script>
+<script src="app.js" charset="utf-8"></script>
+</body>
+</html>
