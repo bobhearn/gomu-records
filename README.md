@@ -6,7 +6,7 @@ The records live in three CSV files; everything on the website is generated from
 |---|---|---|
 | `data/athletes.csv` | athlete | `id` is used in marks.csv. `duv_id` is the number in a DUV `getresultperson.php?runner=` link; if DUV has the athlete twice (as with Kouros, listed under GRE and AUS), give both separated by a space. |
 | `data/marks.csv` | ratified (or pending) mark | Never delete a superseded record: add the new one and the old one moves into the progression. |
-| `data/formats.csv` | format / checkpoint | Standard formats and every non-standard checkpoint. `ratified_by` = IAU for formats where GOMU follows IAU; `age_groups` = N for formats without age-group records (currently 500 mi and 500 km). To drop a format entirely, delete its line and its marks. |
+| `data/formats.csv` | format / checkpoint | Standard formats and every non-standard checkpoint. `ratified_by` = IAU for formats where GOMU follows IAU; `age_groups` = N for formats without age-group records. To drop a format entirely, delete its line and its marks. |
 
 ## Adding a record
 

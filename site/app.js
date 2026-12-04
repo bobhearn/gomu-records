@@ -84,7 +84,7 @@ function nonstandard(jump) {
         [...r.current.map(id => [sex, M[id], '']), ...r.pending.map(id => [sex, M[id], ' pend'])]));
       rs.forEach(([sex, m, cls], i) => {
         body += `<tr class="s${sex}${cls}${i === 0 ? ' grp' : ''}"${i === 0 ? ` id="${f.id}"` : ''}>${i === 0 ? `<td class="cat" rowspan="${rs.length}">${esc(f.name)}</td>` : ''}
-          <td><a href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m)}
+          <td class="sx"><a href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m)}
           <td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
       });
     });
@@ -170,6 +170,17 @@ function route() {
   if (!/^(std|ns)-/.test(h)) window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
+/* ---------- style comparison bar (only with ?style=) ---------- */
+const STYLES = [['iau', 'IAU (current)'], ['gomu', 'GOMU'], ['track', 'Track'], ['clean', 'Clean']];
+const cur = document.documentElement.dataset.style;
+if (cur) {
+  const bar = document.createElement('div');
+  bar.id = 'styles';
+  const draw = () => { bar.innerHTML = '<span>Style:</span>' + STYLES.map(([k, n]) => `<a href="?style=${k}${esc(location.hash)}" class="${k === cur ? 'on' : ''}">${n}</a>`).join(''); };
+  draw(); addEventListener('hashchange', draw);
+  document.body.appendChild(bar);
+}
+
 document.getElementById('updated').textContent = `Updated ${D.updated}.`;
 route();
 
