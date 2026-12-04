@@ -27,4 +27,6 @@
 - Names: "Tsai, Wen-Ya" (family name first; "Wen-Yan" typo removed), "Maráz, Zsuzsanna", "Prückner, Jaroslav" (DUV spelling)
 - Taiwan country code TWN → TPE (as IAU uses)
 - Sandra Barwick 1900 km mark: dates 16 Sep – 2 Oct 1991 (from elapsed time 16d 01:34:36)
-- Ages and miles are now computed from DOB and km, which removes the sheet's age errors (Mairer, Zaborskii) and mile errors (Troxel 213.939; whole-mile marks 251 and 833)
+- Ages are computed from DOB, which removes the sheet's age errors (Mairer, Zaborskii)
+- Each distance mark is stored in the unit it was measured in (50 marks in miles); the other unit is converted and rounded down to 3 places. Where the sheet had both values typed, the measured unit was inferred from which value is the rounded-down conversion of the other
+- Still to resolve: Troxel 48h M65 (pending) — sheet has 344.303 km and 213.93 mi, which do not match; Tsai 19, 20, 26 and 38 days — sheet km and mi disagree by 9–59 m (kept in km, noted in marks.csv)

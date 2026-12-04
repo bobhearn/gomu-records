@@ -61,13 +61,11 @@ def parse_mark(s, measure, where):
             problem(f"{where}: bad distance {s!r}")
             return None, {}
         v = float(m[1])
+        # The unit the mark was measured in is exact; the other is converted and rounded down (3 places).
         if m[2] == "mi":
-            km, mi = math.floor(v * MI * 1000) / 1000, v
+            km, mi = math.floor(v * MI * 1000 + 1e-6) / 1000, v
         else:
-            x = v / MI
-            # a km value converted from whole miles (e.g. 1612.562 = 1002 mi) shows as whole miles
-            mi = round(x) if abs(x - round(x)) < 0.001 else math.floor(x * 1000) / 1000
-            km = v
+            km, mi = v, math.floor(v / MI * 1000 + 1e-6) / 1000
         return km, {"km": f"{km:.3f}", "mi": f"{mi:.3f}"}
     m = re.fullmatch(r"(?:(\d+)d\s*)?(\d{1,2}):(\d{2}):(\d{2})", s)
     if not m:
