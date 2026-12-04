@@ -59,7 +59,7 @@ function stdRow(f, m, cat, cls) {
 function standard(jump) {
   const fs = D.formats.filter(f => f.kind === 'standard');
   const idx = ['Time', 'Distance'].map(g => `<span><b>${g === 'Time' ? 'Timed' : 'Distance'}</b> ${fs.filter(f => f.group === g).map(f => `<a href="#std-${f.id}">${esc(f.name)}</a>`).join(' · ')}</span>`).join('');
-  app.innerHTML = `<h1>Standard multi-day world records</h1>
+  app.innerHTML = `<div class="hero" style="background-image:url(img/band-standard.jpg)"><h1>Standard multi-day world records</h1></div>
   <p class="lede">Overall and age-group records for each standard format. Click a category for its record progression, or an athlete for all their marks.</p>
   <p class="printonly">Updated ${esc(D.updated)}.</p>
   <nav class="index">${idx}</nav>` +
@@ -71,7 +71,7 @@ function standard(jump) {
 function nonstandard(jump) {
   const fs = D.formats.filter(f => f.kind === 'nonstandard');
   const groups = ['Days', 'Miles', 'Kilometers'];
-  app.innerHTML = `<h1>Non-standard multi-day marks</h1>
+  app.innerHTML = `<div class="hero" style="background-image:url(img/band-nonstandard.jpg)"><h1>Non-standard multi-day marks</h1></div>
   <p class="lede">Best marks at every day, every 100 miles and every 100 km not covered by a standard record. Click a sex label for that mark's progression.</p>
   <p class="printonly">Updated ${esc(D.updated)}.</p>
   <nav class="index">${groups.map(g => `<a href="#ns-${g.toLowerCase()}">${g}</a>`).join('')}</nav>` +

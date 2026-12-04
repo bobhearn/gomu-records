@@ -17,7 +17,9 @@ a{color:inherit}
 .top{background:var(--bar);color:var(--bar-ink);position:sticky;top:0;z-index:5;border-bottom:4px solid var(--barline)}
 .top-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:10px max(4vw,16px)}
 .brand{font:600 24px/1 var(--hfont);text-decoration:none;letter-spacing:.01em}
-.brand span{font-weight:500;opacity:.8}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:40px;width:auto;background:#fff;border-radius:3px;padding:2px 4px;box-sizing:content-box}
+.brand span{font-weight:500;opacity:.9}
 .tabs{display:flex;gap:2px}
 .tabs a{font:500 17px/1 var(--hfont);text-transform:uppercase;text-decoration:none;padding:8px 12px;border-bottom:3px solid transparent;opacity:.85}
 .tabs a:hover{opacity:1}
@@ -30,6 +32,9 @@ a{color:inherit}
 #hits small{color:var(--mute)}
 
 /* page heads */
+.hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);min-height:clamp(150px,22vw,280px);background-size:cover;background-position:center 40%;display:flex;align-items:flex-end;position:relative;margin-bottom:18px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0/.62),rgb(0 0 0/.05) 65%)}
+.hero h1{position:relative;color:#fff;margin:0 auto;padding:0 max(4vw,16px) 18px;width:100%;max-width:1240px;text-shadow:0 2px 8px rgb(0 0 0/.45)}
 h1{font:500 clamp(34px,4.5vw,48px)/1.05 var(--hfont);letter-spacing:-.005em;margin:28px 0 8px;color:var(--ink)}
 .lede{color:var(--mute);margin:0 0 16px;max-width:75ch}
 .index{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 24px;padding:10px 0;border-block:1px solid var(--rule)}
@@ -131,6 +136,9 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
   @page{size:A4 landscape}
   body{background:#fff;color:#000;font-size:9pt}
   .top,.index,.lede,#hits{display:none}
+  .hero{min-height:0;background:none!important;margin:0}
+  .hero::before{display:none}
+  .hero h1{color:#000;padding:0;text-shadow:none}
   .printonly{display:block;margin:0 0 8pt;color:#444}
   .wrap{max-width:none;padding:0}
   h1{font-size:20pt;margin:0 0 4pt}
