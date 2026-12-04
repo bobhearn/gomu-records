@@ -18,15 +18,17 @@ a{color:inherit}
 .top-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:10px max(4vw,16px)}
 .sect{font:600 22px/1 var(--hfont);letter-spacing:.01em;white-space:nowrap}
 /* gomu.org site bar */
-.site{background:var(--bg);border-bottom:1px solid var(--rule);position:relative;z-index:6}
-.site-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px 24px;padding:8px max(4vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.site{background:#fff;border-bottom:1px solid #dadce0;position:relative;z-index:6}
+.site-in{display:flex;align-items:center;gap:10px 24px;padding:10px max(2vw,16px);flex-wrap:nowrap;min-height:64px}
+#sitenav{flex:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;flex:1 1 0;min-width:0}
 .brand img{height:40px;width:auto}
-.brand span{font:500 17px/1.15 var(--hfont);max-width:20em}
+.brand span{font:400 26px/1.1 Oswald,"Barlow Condensed",Helvetica,sans-serif;color:#5f7d8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand img{border-radius:2px}
 #sitenav>ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
 #sitenav li{position:relative}
 #sitenav>ul>li{display:flex;align-items:center}
-#sitenav a{display:block;text-decoration:none;color:var(--ink);padding:9px 10px;font:500 15px/1.2 var(--hfont);border-radius:4px;white-space:nowrap}
+#sitenav a{display:block;text-decoration:none;color:#1f1f1f;padding:9px 10px;font:400 16px/1.2 "Open Sans",Helvetica,Arial,sans-serif;border-radius:4px;white-space:nowrap}
 #sitenav a:hover{background:var(--hit)}
 .sub-btn{width:22px;height:30px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0;margin-left:-6px}
 .sub-btn::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
@@ -35,7 +37,8 @@ a{color:inherit}
 #sitenav li:hover>ul,#sitenav li:focus-within>ul,#sitenav li.open>ul{display:block}
 .menu-btn{display:none;font:500 15px var(--hfont);padding:8px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
 @media(max-width:960px){
-  .brand span{display:none}
+  .site-in{flex-wrap:wrap}
+  .brand span{font-size:20px}
   .menu-btn{display:block}
   #sitenav{display:none;flex-basis:100%}
   #sitenav.open{display:block}
@@ -131,7 +134,17 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 
 /* ---- alternative styles for the board to compare: ?style=gomu | track | clean ---- */
 /* GOMU: the navy and green of the GOMU logo, Oswald and Open Sans as on gomu.org; white tables, sex shown in the title band */
-:root[data-style=gomu]{--bar:#1d3a6b;--barline:#3f9b4a;--blue:#1d4f91;--tM:#fff;--tW:#fff;--rM:#f1f4f9;--rW:#f0f7f1;--frame:1px solid #cfd6df;--ttlM:#1d3a6b;--ttlW:#2f7d3d;--ttlN:#41566e;--ttl-ink:#fff;--ttl-note:rgb(255 255 255/.8);--stripe:#f5f7f9;--headbg:#e9edf2;--hfont:Oswald,"Barlow Condensed",Helvetica,sans-serif;--bfont:"Open Sans",Helvetica,Arial,sans-serif;--hit:#e8eef7}
+:root[data-style=gomu]{--bar:#f7f7f7;--bar-ink:#1f1f1f;--barline:#5f7d8c;--blue:#1d4f91;--tM:#fff;--tW:#fff;--rM:#f1f4f9;--rW:#f0f7f1;--frame:1px solid #cfd6df;--ttlM:#1d3a6b;--ttlW:#2f7d3d;--ttlN:#41566e;--ttl-ink:#fff;--ttl-note:rgb(255 255 255/.8);--stripe:#f5f7f9;--headbg:#e9edf2;--hfont:Oswald,"Barlow Condensed",Helvetica,sans-serif;--bfont:"Open Sans",Helvetica,Arial,sans-serif;--hit:#e8eef7}
+/* gomu.org page look: big uppercase Oswald titles on photos with a slate bar, Open Sans text */
+:root[data-style=gomu] body{font-size:16px;color:#212121}
+:root[data-style=gomu] .hero{min-height:clamp(220px,32vw,420px);align-items:center}
+:root[data-style=gomu] .hero::before{background:rgb(0 0 0/.28)}
+:root[data-style=gomu] .hero h1{font:400 clamp(40px,6.2vw,80px)/1.08 Oswald,"Barlow Condensed",sans-serif;text-transform:uppercase;padding-bottom:0}
+:root[data-style=gomu] .hero h1::after{content:"";display:block;height:6px;width:min(560px,70%);background:#5f7d8c;margin-top:14px;opacity:.9}
+:root[data-style=gomu] .sect{color:#5f7d8c;font-weight:400}
+:root[data-style=gomu] .tabs a{font-family:"Open Sans",Helvetica,sans-serif;text-transform:none;font-size:15px}
+:root[data-style=gomu] .search input{border:1px solid #cfd4da}
+:root[data-style=gomu] h1{font-family:Oswald,"Barlow Condensed",sans-serif;font-weight:400}
 /* Track: race-day colours, charcoal with track red and lane blue; bold condensed capitals */
 :root[data-style=track]{--bar:#17181c;--barline:#d8402b;--blue:#b8341f;--tM:#fff;--tW:#fff;--rM:#eef3f9;--rW:#fcefec;--frame:0;--ttlM:#1f5f9e;--ttlW:#c43a24;--ttlN:#17181c;--ttl-ink:#fff;--ttl-note:rgb(255 255 255/.85);--stripe:#f6f5f3;--headbg:#ebeae7;--hit:#fbe9e5}
 :root[data-style=track] .rec tr.ttl span,:root[data-style=track] h1,:root[data-style=track] .brand{text-transform:uppercase;font-weight:700;letter-spacing:.01em}
