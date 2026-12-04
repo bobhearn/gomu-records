@@ -200,10 +200,22 @@ def main():
     (ROOT / "build_report.md").write_text(
         "# Build report\n\n" + (f"{len(problems)} problem(s):\n\n" + "\n".join(f"- {p}" for p in problems)
                                 if problems else "No problems found.") + "\n", encoding="utf-8")
+    stamp_assets()
     print(f"{len(athletes)} athletes, {len(marks)} marks, {len(tables)} tables, "
           f"{len(progressions)} progressions; {len(problems)} problems (see build_report.md)")
 
     return 1 if any("bad" in p or "unknown" in p for p in problems) else 0
+
+
+def stamp_assets():
+    """Give style.css, data.js and app.js a ?v= version in index.html so browsers fetch new copies after each change."""
+    import hashlib
+    html_path = SITE / "index.html"
+    html = html_path.read_text(encoding="utf-8")
+    for name in ("style.css", "data.js", "app.js"):
+        v = hashlib.sha1((SITE / name).read_bytes()).hexdigest()[:10]
+        html = re.sub(r'(["\'])' + re.escape(name) + r'(\?v=[0-9a-f]*)?\1', lambda m: f"{m[1]}{name}?v={v}{m[1]}", html)
+    html_path.write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":
