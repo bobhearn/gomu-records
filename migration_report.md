@@ -15,3 +15,16 @@
 - DOB conflict for **Zaborskii, Ivan**: 1987-05-06 vs 1987-06-05 (Non-standard) — looks like day/month swapped
 - Could not parse dates '???' 1991.0 at Non-standard row 189 (Barwick, Sandra, ns-1900km)
 -   → used 1991-09-16–1991-09-27 from Non-standard row 15 instead
+
+## Corrections applied (4 Dec 2026)
+
+- 48h W75 Sandra Brown: 247.341 → 247.301 km (IAU value)
+- 6-day W40 Camille Herron: 901.754 → 901.768 km (IAU value)
+- Ursula Dinges DOB: 16 Jan 1940 → 14 Apr 1940 (IAU and DUV)
+- Erlinda Biondic DOB 26 Feb 1940, Pál Bózo DOB 16 Aug 1939 (IAU and DUV)
+- Day/month swaps in the non-standard sheet (Eckert, Rex, Mairer, Zaborskii): standard-sheet dates used, which match DUV
+- Sue Ellen Trapp DOB kept at 3 Mar 1946 (agrees with IAU; DUV has 3 Apr)
+- Names: "Tsai, Wen-Ya" (family name first; "Wen-Yan" typo removed), "Maráz, Zsuzsanna", "Prückner, Jaroslav" (DUV spelling)
+- Taiwan country code TWN → TPE (as IAU uses)
+- Sandra Barwick 1900 km mark: dates 16 Sep – 2 Oct 1991 (from elapsed time 16d 01:34:36)
+- Ages and miles are now computed from DOB and km, which removes the sheet's age errors (Mairer, Zaborskii) and mile errors (Troxel 213.939; whole-mile marks 251 and 833)
