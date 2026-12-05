@@ -8,6 +8,10 @@ The records live in three CSV files; everything on the website is generated from
 | `data/marks.csv` | ratified (or pending) mark | Never delete a superseded record: add the new one and the old one moves into the progression. |
 | `data/formats.csv` | format / checkpoint | Standard formats and every non-standard checkpoint. `ratified_by` = IAU for formats where GOMU follows IAU; `age_groups` = N for formats without age-group records. To drop a format entirely, delete its line and its marks. |
 
+## How GOMU ratifies marks
+
+A mark is ratified on a record application, or automatically in two cases: marks set at a GOMU World Championship, and splits within an IAU-ratified record (once IAU ratifies it and certified lap splits are available). The spreadsheet's old "IAU split" status is recorded here as `GOMU`. This is also stated in the site's footer.
+
 ## What belongs in the tables
 
 Only three kinds of marks go into `marks.csv`:
