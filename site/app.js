@@ -108,11 +108,13 @@ function athlete(id) {
     const f = F[m.f];
     const cats = [];
     if (m.overall) cats.push('overall');
-    if (f.age_groups === 'Y' && m.ag != null) cats.push(String(m.ag));
+    const hist = m.status === 'pre-GOMU';   // historical marks count only toward the world record progression
+    if (!hist && f.age_groups === 'Y' && m.ag != null) cats.push(String(m.ag));
     const holds = new Set((m.holds || []).map(h => h.split('/')[2]));
+    const lab = c => hist ? 'world best' : catLabel(f, m.sex, c);
     const catHtml = m.status === 'Pending' ? '<span class="mute">pending</span>' :
-      cats.map(c => holds.has(c) ? `<a class="held" href="${progHref(m.f, m.sex, c)}">${esc(catLabel(f, m.sex, c))}</a>` :
-        `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(catLabel(f, m.sex, c))}</a>`).join(' ');
+      cats.map(c => holds.has(c) ? `<a class="held" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>` :
+        `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>`).join(' ');
     const fmtHref = f.kind === 'standard' ? `#std-${f.id}-${m.sex}` : `#${f.id}`;
     return `<tr class="${m.status === 'Pending' ? 'pend' : ''}"><td class="nw fmtl"><a href="${fmtHref}" title="Current records for this format">${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)}</a></td><td class="nw">${catHtml}</td>
       <td class="n">${esc(markText(f, m))}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
