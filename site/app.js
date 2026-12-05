@@ -222,17 +222,6 @@ addEventListener('hashchange', route);
   document.addEventListener('click', e => { if (!e.target.closest('#sitenav')) nav.querySelectorAll('li.open').forEach(li => li.classList.remove('open')); });
 }
 
-/* ---------- style comparison bar (only with ?style=) ---------- */
-const STYLES = [['iau', 'IAU (current)'], ['gomu', 'GOMU'], ['track', 'Track'], ['clean', 'Clean']];
-const cur = document.documentElement.dataset.style;
-if (cur) {
-  const bar = document.createElement('div');
-  bar.id = 'styles';
-  const draw = () => { bar.innerHTML = '<span>Style:</span>' + STYLES.map(([k, n]) => `<a href="?style=${k}${esc(location.hash)}" class="${k === cur ? 'on' : ''}">${n}</a>`).join(''); };
-  draw(); addEventListener('hashchange', draw);
-  document.body.appendChild(bar);
-}
-
 document.getElementById('updated').textContent = `Updated ${D.updated}.`;
 route();
 

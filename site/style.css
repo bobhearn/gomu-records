@@ -133,47 +133,13 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 .legend b{color:var(--ink);font-weight:600}
 .printonly{display:none}
 @media(max-width:600px){table.rec{font-size:13px}.rec td,.rec th{padding:5px 6px}.rec tr.ttl span{font-size:20px}.rec tr.ttl small{float:none;display:block;margin:2px 0 0}.search{flex-basis:100%}}
-
-/* ---- alternative styles for the board to compare: ?style=gomu | track | clean ---- */
-/* GOMU: the navy and green of the GOMU logo, Oswald and Open Sans as on gomu.org; white tables, sex shown in the title band */
-:root[data-style=gomu]{--bar:#f7f7f7;--bar-ink:#1f1f1f;--barline:#5f7d8c;--blue:#1d4f91;--tM:#fff;--tW:#fff;--rM:#f1f4f9;--rW:#f0f7f1;--frame:1px solid #cfd6df;--ttlM:#1d3a6b;--ttlW:#2f7d3d;--ttlN:#41566e;--ttl-ink:#fff;--ttl-note:rgb(255 255 255/.8);--stripe:#f5f7f9;--headbg:#e9edf2;--hfont:Oswald,"Barlow Condensed",Helvetica,sans-serif;--bfont:"Open Sans",Helvetica,Arial,sans-serif;--hit:#e8eef7}
-/* gomu.org page look: big uppercase Oswald titles on photos with a slate bar, Open Sans text */
-:root[data-style=gomu] body{font-size:16px;color:#212121}
-:root[data-style=gomu] .hero{min-height:clamp(220px,32vw,420px);align-items:center}
-:root[data-style=gomu] .hero::before{background:rgb(0 0 0/.28)}
-:root[data-style=gomu] .hero h1{font:400 clamp(40px,6.2vw,80px)/1.08 Oswald,"Barlow Condensed",sans-serif;text-transform:uppercase;padding-bottom:0}
-:root[data-style=gomu] .hero h1::after{content:"";display:block;height:6px;width:min(560px,70%);background:#5f7d8c;margin-top:14px;opacity:.9}
-:root[data-style=gomu] .sect{color:#5f7d8c;font-weight:400}
-:root[data-style=gomu] .tabs a{font-family:"Open Sans",Helvetica,sans-serif;text-transform:none;font-size:15px}
-:root[data-style=gomu] .search input{border:1px solid #cfd4da}
-:root[data-style=gomu] h1{font-family:Oswald,"Barlow Condensed",sans-serif;font-weight:400}
-/* Track: race-day colours, charcoal with track red and lane blue; bold condensed capitals */
+/* ---- Track style (chosen Dec 2026): charcoal with track red and lane blue; bold condensed capitals ---- */
 :root[data-style=track]{--bar:#17181c;--barline:#d8402b;--blue:#b8341f;--tM:#fff;--tW:#fff;--rM:#eef3f9;--rW:#fcefec;--frame:0;--ttlM:#1f5f9e;--ttlW:#c43a24;--ttlN:#17181c;--ttl-ink:#fff;--ttl-note:rgb(255 255 255/.85);--stripe:#f6f5f3;--headbg:#ebeae7;--hit:#fbe9e5}
 :root[data-style=track] .rec tr.ttl span,:root[data-style=track] h1,:root[data-style=track] .brand{text-transform:uppercase;font-weight:700;letter-spacing:.01em}
 :root[data-style=track] .rec thead tr:not(.ttl) th{text-transform:uppercase;font-size:12px;letter-spacing:.03em}
-/* Clean: white page and white bar, black type, colour only as a marker beside each table title */
-:root[data-style=clean]{--bar:#fff;--bar-ink:#111;--barline:#111;--blue:#1d4f91;--tM:#fff;--tW:#fff;--rM:#fff;--rW:#fff;--frame:0;--stripe:#f6f6f6;--headbg:#fff;--hfont:Montserrat,Helvetica,sans-serif;--hit:#eef2f8}
-:root[data-style=clean] .top{border-bottom-width:2px}
-:root[data-style=clean] .search input{border:1px solid #bbb}
-:root[data-style=clean] .sect,:root[data-style=clean] .tabs a{font-weight:700;font-size:16px}
-:root[data-style=clean] h1{font-weight:700;letter-spacing:-.02em}
-:root[data-style=clean] .rec tr.ttl th{border-bottom:2px solid #111;padding-left:0}
-:root[data-style=clean] .rec tr.ttl span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:9px;background:#1d4f91;vertical-align:1px}
-:root[data-style=clean] .rec.W tr.ttl span::before{background:#2f8f4e}
-:root[data-style=clean] .rec.grouped tr.ttl span::before{display:none}
-:root[data-style=clean] .rec td{border-bottom:1px solid #e6e6e6}
-:root[data-style=clean] .rec.grouped tr.sW td.sx{box-shadow:inset 3px 0 #2f8f4e}
-:root[data-style=clean] .rec.grouped tr.sM td.sx{box-shadow:inset 3px 0 #1d4f91}
 @media(prefers-color-scheme:dark){
-:root[data-style=gomu]:not([data-theme=light]),:root[data-style=track]:not([data-theme=light]),:root[data-style=clean]:not([data-theme=light]){--tM:#121a22;--tW:#121a22;--rM:#152131;--rW:#14261a;--stripe:#18212b;--headbg:#1d2833;--blue:#7fb0e6;--hit:#1d3c57}
-:root[data-style=clean]:not([data-theme=light]){--bar:#0f1720;--bar-ink:#e8edf2;--barline:#e8edf2}
-:root[data-style=clean]:not([data-theme=light]) .rec tr.ttl th{border-bottom-color:#e8edf2}
-:root[data-style=clean]:not([data-theme=light]) .rec td{border-bottom-color:#26313c}}
-/* style switcher shown only when the address has ?style= */
-#styles{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;border-radius:8px;padding:8px 10px;font:13px/1.3 Helvetica,Arial,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.3);display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 24px)}
-#styles a{color:#fff;text-decoration:none;padding:5px 9px;border-radius:5px;border:1px solid #555}
-#styles a.on{background:#fff;color:#111;border-color:#fff}
-@media print{#styles{display:none}}
+:root[data-style=track]:not([data-theme=light]){--tM:#121a22;--tW:#121a22;--rM:#152131;--rW:#14261a;--stripe:#18212b;--headbg:#1d2833;--blue:#7fb0e6;--hit:#1d3c57}
+}
 @media print{
   @page{size:A4 landscape}
   body{background:#fff;color:#000;font-size:9pt}
