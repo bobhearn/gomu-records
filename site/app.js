@@ -64,7 +64,8 @@ function standard(jump) {
   app.innerHTML = `<div class="hero" style="background-image:url(img/band-standard.jpg)"><h1>Standard multi-day world records</h1></div>
   <p class="lede">Overall and age-group records for each standard format. Click a category for its record progression, or an athlete for all their marks.</p>
   <p class="printonly">Updated ${esc(D.updated)}.</p>
-  <nav class="index">${idx}</nav>` +
+  <nav class="index">${idx}</nav>
+  <nav class="index ages"><span><b>All records for one age group</b></span>${ageNav('')}</nav>` +
   fs.map(f => `<section class="fmt" id="std-${f.id}">${stdTable(f, 'W')}${stdTable(f, 'M')}</section>`).join('');
   if (jump) document.getElementById(jump)?.scrollIntoView();
 }
@@ -95,6 +96,37 @@ function nonstandard(jump) {
         `Marks at every ${g === 'Days' ? 'day' : g === 'Miles' ? '100 miles' : '100 km'}`, 'Ratified by GOMU', 'grouped') + '</section>';
   }).join('');
   if (jump) document.getElementById(jump)?.scrollIntoView();
+}
+
+/* ---------- one age group across all formats ---------- */
+const ageHref = (sex, cat) => `#age-${sex}${cat}`;
+function ageCats(sex) {
+  const cs = new Set();
+  for (const [k, rows] of Object.entries(D.tables)) if (k.endsWith('/' + sex)) rows.forEach(r => r.cat !== 'overall' && cs.add(+r.cat));
+  return [...cs].sort((a, b) => a - b).map(String);
+}
+const ageNav = (cur) => ['W', 'M'].map(sex => `<span><b>${SEX[sex]}</b> ${ageCats(sex).map(c =>
+  sex + c === cur ? `<b class="on">${sex}${c}</b>` : `<a href="${ageHref(sex, c)}">${sex}${c}</a>`).join(' · ')}</span>`).join('');
+function ageGroup(sex, cat) {
+  const fs = D.formats.filter(f => f.kind === 'standard' && f.age_groups === 'Y');
+  if (!ageCats(sex).includes(cat)) return notFound();
+  let body = '';
+  for (const f of fs) {
+    const r = (D.tables[`${f.id}/${sex}`] || []).find(r => r.cat === cat);
+    const fmt = `<td class="nw fmtl"><a href="${progHref(f.id, sex, cat)}" title="Record progression">${esc(f.name)}</a></td>`;
+    if (!r || !r.current.length) body += `<tr class="none">${fmt}<td colspan="7" class="mute">No record yet</td></tr>`;
+    for (const id of (r ? r.current : [])) body += ageRow(f, M[id], fmt, '');
+    for (const id of (r ? r.pending : [])) body += ageRow(f, M[id], `<td class="nw fmtl mute">${esc(f.name)}</td>`, ' pend');
+  }
+  app.innerHTML = `<p class="crumb"><a href="#standard">Standard records</a></p>
+  <div class="head"><h1>${SEX[sex]} ${esc(cat)}–${+cat + 4}: all records</h1></div>
+  <nav class="index ages">${ageNav(sex + cat)}</nav>
+  <p class="note">The current record in each standard format for this age group, by age on the first day of the race. Click a format for its progression.</p>
+  <section class="fmt">` + wrap(`<thead><tr><th>Format</th><th class="n">Mark</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
+    `${SEX[sex]} ${esc(cat)}–${+cat + 4}`, 'records in every standard format', sex) + '</section>';
+}
+function ageRow(f, m, fmt, cls) {
+  return `<tr class="${cls}">${fmt}<td class="n">${esc(markText(f, m))}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${status(m)}</td></tr>`;
 }
 
 /* ---------- athlete ---------- */
@@ -148,7 +180,7 @@ function progression(fid, sex, cat) {
   app.innerHTML = `<p class="crumb"><a href="${back}">${f.kind === 'standard' ? 'Standard records' : 'Non-standard marks'}</a></p>
   <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>
   ${cur ? `<div><div class="big">${esc(markText(f, cur))}</div><div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
-  <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a></p>
+  <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}</p>
   <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU') ? ' Marks labelled pre-GOMU are historical world records from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year.' : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th><th class="n">Mark</th><th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`, 'Record progression', 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
 }
@@ -168,6 +200,7 @@ function route() {
   else if ((m = h.match(/^ns-(days|miles|kilometers)$/))) { tab = 'nonstandard'; nonstandard(h); }
   else if (/^ns-\d+(d|mi|km)$/.test(h) && F[h]) { tab = 'nonstandard'; nonstandard(h); }
   else if ((m = h.match(/^athlete-(.+)$/))) { tab = ''; athlete(m[1]); }
+  else if ((m = h.match(/^age-([WM])(\d+)$/))) ageGroup(m[1], m[2]);
   else if ((m = h.match(/^prog-(.+)-([WM])-(overall|\d+)$/))) { tab = F[m[1]]?.kind === 'nonstandard' ? 'nonstandard' : 'standard'; progression(m[1], m[2], m[3]); }
   else notFound();
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));

@@ -71,6 +71,8 @@ h1{font:500 clamp(34px,4.5vw,48px)/1.05 var(--hfont);letter-spacing:-.005em;marg
 .index b{font-weight:600;margin-right:4px;color:var(--mute)}
 .index a{color:var(--blue);text-decoration:none;font-weight:500;white-space:nowrap}
 .index a:hover{text-decoration:underline}
+.index + .index.ages{margin-top:-24px;border-top:0}
+.index.ages b.on{color:var(--ink);margin:0}
 section.fmt{scroll-margin-top:76px;margin-bottom:26px}
 .anchor{scroll-margin-top:76px}
 .rec tr[id]{scroll-margin-top:90px}
