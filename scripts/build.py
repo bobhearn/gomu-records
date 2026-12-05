@@ -198,6 +198,13 @@ def main():
     for key, ids in current.items():
         for i in ids:
             marks[i].setdefault("holds", []).append("/".join(key))
+    # An Initial mark that is also an overall mark can be GOMU's initial age-group record yet have lost
+    # the overall record before GOMU began. In the overall progression it is a pre-GOMU world best.
+    for key, ids in progressions.items():
+        if key.endswith("/overall"):
+            ini = [i for i in ids if marks[i]["status"] == "Initial"]
+            for i in ini[:-1]:
+                marks[i]["wb"] = True
 
     out = dict(
         updated=date.today().isoformat(),

@@ -26,7 +26,8 @@ const catLabel = (f, sex, cat) => cat === 'overall'
   : `${sex}${cat}`;
 const progHref = (fid, sex, cat) => `#prog-${fid}-${sex}-${cat}`;
 const athLink = id => `<a href="#athlete-${esc(id)}">${esc(A[id].name)}</a>`;
-const status = m => `<span class="st ${esc(m.status)}">${esc(m.status)}</span>`;
+// m.wb: an Initial age-group record that was only a pre-GOMU world best overall
+const status = (m, overall) => { const s = overall && m.wb ? 'pre-GOMU' : m.status; return `<span class="st ${esc(s)}">${esc(s)}</span>`; };
 const surface = m => `${esc(m.surface || '')}${m.split ? ' <span class="split">split</span>' : ''}`;
 const markCells = (f, m) => f.measure === 'distance'
   ? `<td class="n">${esc(m.km)}</td><td class="n">${esc(m.mi)}</td>`
@@ -143,7 +144,7 @@ function athlete(id) {
     const hist = m.status === 'pre-GOMU';   // historical marks count only toward the world record progression
     if (!hist && f.age_groups === 'Y' && m.ag != null) cats.push(String(m.ag));
     const holds = new Set((m.holds || []).map(h => h.split('/')[2]));
-    const lab = c => hist ? 'world best' : catLabel(f, m.sex, c);
+    const lab = c => hist || (c === 'overall' && m.wb) ? 'world best' : catLabel(f, m.sex, c);
     const catHtml = m.status === 'Pending' ? '<span class="mute">pending</span>' :
       cats.map(c => holds.has(c) ? `<a class="held" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>` :
         `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>`).join(' ');
@@ -175,13 +176,13 @@ function progression(fid, sex, cat) {
     const prev = arr[i + 1];
     let imp = '';
     if (prev) imp = f.measure === 'distance' ? `+${(m.km - prev.km).toFixed(3)} km` : `−${dur(secs(prev.time) - secs(m.time))}`;
-    return `<tr class="${i === 0 ? 'ovr' : ''}"><td class="nw">${esc(dates(m))}</td><td class="n">${esc(markText(f, m))}</td><td class="n mute">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td>${status(m)}</td></tr>`;
+    return `<tr class="${i === 0 ? 'ovr' : ''}"><td class="nw">${esc(dates(m))}</td><td class="n">${esc(markText(f, m))}</td><td class="n mute">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
   }).join('');
   app.innerHTML = `<p class="crumb"><a href="${back}">${f.kind === 'standard' ? 'Standard records' : 'Non-standard marks'}</a></p>
   <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>
   ${cur ? `<div><div class="big">${esc(markText(f, cur))}</div><div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
   <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}</p>
-  <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU') ? ' Marks labelled pre-GOMU are historical world records from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year.' : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
+  <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU' || (cat === 'overall' && m.wb)) ? ' Marks labelled pre-GOMU were world records before GOMU began keeping records. Most come from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year. Others are GOMU initial age-group records that had already lost the overall record when GOMU began.' : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th><th class="n">Mark</th><th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`, 'Record progression', 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
 }
 const secs = t => { const m = t.match(/(?:(\d+)d )?(\d+):(\d+):(\d+)/); return ((+(m[1] || 0) * 24 + +m[2]) * 60 + +m[3]) * 60 + +m[4]; };
