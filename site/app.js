@@ -13,6 +13,8 @@ const pd = s => s ? {y: +s.slice(0,4), m: +s.slice(5,7) - 1, d: +s.slice(8,10)} 
 function dates(m) {
   const a = pd(m.start), b = pd(m.end);
   if (!a) return '';
+  if (m.start.length === 4) return m.start;                 // historical marks: year only
+  if (m.start.length === 7) return `${MON[a.m]} ${a.y}`;    // or month and year
   if (!b) return `${a.d} ${MON[a.m]} ${a.y}`;
   if (a.y !== b.y) return `${a.d} ${MON[a.m]} ${a.y} – ${b.d} ${MON[b.m]} ${b.y}`;
   if (a.m !== b.m) return `${a.d} ${MON[a.m]} – ${b.d} ${MON[b.m]} ${a.y}`;

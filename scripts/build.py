@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA, SITE = ROOT / "data", ROOT / "site"
 
-RATIFIED = {"Initial", "GOMU", "IAU"}
+RATIFIED = {"pre-GOMU", "Initial", "GOMU", "IAU"}   # pre-GOMU: historical world records (overall only)
 STATUSES = RATIFIED | {"Pending"}
 MI = 1.609344
 SHOW_DOB = "full"        # "full" or "year"
@@ -40,6 +40,8 @@ def parse_date(s, where):
     if not s:
         return None
     try:
+        if len(s) in (4, 7):   # historical marks may give only "YYYY" or "YYYY-MM"
+            return date(int(s[:4]), int(s[5:7]) if len(s) == 7 else 1, 1)
         return date.fromisoformat(s)
     except ValueError:
         problem(f"{where}: bad date {s!r} (use YYYY-MM-DD)")
@@ -121,7 +123,7 @@ def main():
             age = None   # exact age unknown; the age group is still certain (checked above)
         marks.append(dict(
             id=len(marks), line=i, f=m["format"], sex=m["sex"], a=m["athlete"], val=val, **disp,
-            status=m["status"], overall=m["overall"].upper() == "Y" or f["kind"] == "nonstandard",
+            status=m["status"], overall=m["overall"].upper() == "Y" or f["kind"] == "nonstandard" or m["status"] == "pre-GOMU",
             country=m["country"] or a["country"], venue=m["venue"], start=m["start"], end=m["end"],
             surface=m["surface"], split=m["split"].upper() == "Y", duv_event=m["duv_event"],
             ratified=m["ratified"], notes=m["notes"], age=age, ag=ag))
@@ -132,6 +134,8 @@ def main():
         f = fmt[m["f"]]
         if m["overall"]:
             by_cat[(m["f"], m["sex"], "overall")].append(m)
+        if m["status"] == "pre-GOMU":
+            continue   # historical marks belong to the world record progression only, not the age groups
         if f["age_groups"] == "Y" and m["ag"] is not None:
             by_cat[(m["f"], m["sex"], str(m["ag"]))].append(m)
         if f["age_groups"] == "Y" and m["ag"] is None and not m["overall"]:
@@ -145,7 +149,9 @@ def main():
             best = max(m["val"] for m in rat)
             current[key] = [m["id"] for m in rat if m["val"] == best]
         prog, best_so_far = [], None
-        for m in sorted(rat, key=lambda m: (m["start"] or "", -m["val"])):
+        # Same start date: best first (one race, several marks). For historical marks dated only to
+        # the year or month, ascending instead, since successive records within that period improved.
+        for m in sorted(rat, key=lambda m: (m["start"] or "", m["val"] if len(m["start"] or "") < 10 else -m["val"])):
             if best_so_far is None or m["val"] >= best_so_far:
                 prog.append(m["id"])
                 best_so_far = m["val"]

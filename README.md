@@ -15,7 +15,7 @@ Add one line to `marks.csv`:
 - `format` — e.g. `6d`, `1000mi`, `ns-7d`, `ns-700mi`, `ns-1100km`
 - `sex` — `W` or `M`; `athlete` — an id from athletes.csv (add the athlete first if new)
 - `mark` — for timed formats, the distance in the unit the race measured it: `436.371` (km) or `807 mi`. The other unit is shown converted and rounded down to 3 places; time for distance formats (`10d 10:30:36`)
-- `status` — `Initial`, `GOMU`, `IAU` or `Pending`
+- `status` — `pre-GOMU`, `Initial`, `GOMU`, `IAU` or `Pending`. `pre-GOMU` is a historical world record from Davy Crockett's progressions; it counts only toward the overall world record progression, never toward age groups, and its `start` may be just `YYYY` or `YYYY-MM`
 - `overall` — `Y` if it is (or was) an overall record. Age-group records need nothing extra: the age group comes from the athlete's date of birth and the start date.
 - `country` (at the time of the race), `venue`, `start`, `end` (YYYY-MM-DD), `surface` (road/track/indoor), `split` (`Y` for an intermediate mark in a longer race)
 - optional: `duv_event`, `ratified` (date), `notes`

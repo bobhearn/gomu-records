@@ -15,7 +15,7 @@ format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv
 48h,M,nemes-laszlo,427.065,Pending,,HUN,"Cinisello Balsamo, ITA",2026-03-27,2026-03-29,road,,,,
 48h,M,de-las-heras-monforte-nicolas,407.439,Pending,,ESP,"Cinisello Balsamo, ITA",2026-03-27,2026-03-29,road,,,,
 48h,W,lamothe-francoise,272.793,IAU,,FRA,"Surgères, FRA",1991-03-07,1991-03-09,track,,,,
-48h,W,trapp-sue-ellen,377.892,IAU,,USA,"Surgères, FRA",1997-05-02,1997-05-04,track,,,,
+48h,W,trapp-sue-ellen,377.892,IAU,Y,USA,"Surgères, FRA",1997-05-02,1997-05-04,track,,,,
 48h,W,berces-edit,369.749,IAU,,HUN,"Surgères, FRA",2003-05-02,2003-05-04,track,,,,
 48h,W,eremina-galina,357.987,IAU,,RUS,"Surgères, FRA",2009-05-22,2009-05-24,track,,,,
 48h,W,bauer-edda-hanna,257.053,IAU,,GER,"Kladno, CZE",2017-07-21,2017-07-23,road,,,,
@@ -64,7 +64,7 @@ format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv
 6d,M,bozo-pal,455.916,IAU,,HUN,"Balatonfüred, HUN",2024-09-05,2024-09-11,road,,,,
 6d,M,vidal-jean-louis,748.398,Pending,,FRA,"Milwaukee, WI, USA",2025-06-19,2025-06-25,road,,,,
 6d,M,milev-radi,586.571,IAU,,BUL,"Balatonfüred, HUN",2025-09-04,2025-09-10,road,,,,
-6d,W,robinson-eleanor,806.000,IAU,,GBR,"Colac, AUS",1984-11-26,1984-12-02,track,,,,
+6d,W,robinson-eleanor,806.000,IAU,Y,GBR,"Colac, AUS",1984-11-26,1984-12-02,track,,,,
 6d,W,gielen-silke,782.336,IAU,,GER,"Balatonfüred, HUN",2017-05-04,2017-05-10,road,,,,
 6d,W,gielen-silke,718.360,IAU,,GER,"Balatonfüred, HUN",2021-09-02,2021-09-08,road,,,,
 6d,W,biondic-erlinda,251 mi,IAU,,CAN,"Augusta, NJ, USA",2022-05-09,2022-05-15,road,,,,
@@ -140,15 +140,15 @@ ns-500mi,W,eckert-megan,4d 15:08:25,GOMU,Y,USA,"Balatonfüred, HUN",2026-09-03,2
 3000mi,W,mairer-paula-surasa,47d 16:33:18,Initial,,AUT,"New York, NY, USA",2015-06-14,2015-08-04,road,Y,,,
 3000mi,W,janakova-theresa-kaneenika,47d 04:14:20,Initial,Y,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,Y,,,
 3000mi,W,tsai-wen-ya,44d 04:01:54,GOMU,Y,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,Y,,,
-3100mi,M,schwerk-wolfgang,42d 13:24:03,Initial,,GER,"New York, NY, USA",2002-06-16,2002-08-06,road,,,,
-3100mi,M,schwerk-wolfgang,41d 08:16:29,Initial,,GER,"New York, NY, USA",2006-06-11,2006-08-10,road,,,,
+3100mi,M,schwerk-wolfgang,42d 13:24:03,Initial,Y,GER,"New York, NY, USA",2002-06-16,2002-08-06,road,,,,
+3100mi,M,schwerk-wolfgang,41d 08:16:29,Initial,Y,GER,"New York, NY, USA",2006-06-11,2006-08-10,road,,,,
 3100mi,M,aalto-pekka-ashprihanal,40d 09:06:21,Initial,Y,FIN,"New York, NY, USA",2015-06-14,2015-08-04,road,,,,
 3100mi,M,marcato-andrea,42d 17:38:38,Initial,,ITA,"New York, NY, USA",2021-09-05,2021-10-26,road,,,,
 3100mi,M,lo-wei-ming,45d 08:41:27,Initial,,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,,,,
 3100mi,M,lo-wei-ming,45d 12:37:55,GOMU,,TPE,"New York, NY, USA",2024-08-30,2024-10-20,road,,,,
-3100mi,W,beckjord-amy-suprabha,49d 14:30:54,Initial,,USA,"New York, NY, USA",1998-06-13,1998-08-03,road,,,,
+3100mi,W,beckjord-amy-suprabha,49d 14:30:54,Initial,Y,USA,"New York, NY, USA",1998-06-13,1998-08-03,road,,,,
 3100mi,W,barnett-sarah,50d 03:55:08,Initial,,AUS,"New York, NY, USA",2014-06-15,2014-08-06,road,,,,
-3100mi,W,mairer-paula-surasa,49d 07:52:01,Initial,,AUT,"New York, NY, USA",2015-06-14,2015-08-04,road,,,,
+3100mi,W,mairer-paula-surasa,49d 07:52:01,Initial,Y,AUT,"New York, NY, USA",2015-06-14,2015-08-04,road,,,,
 3100mi,W,janakova-theresa-kaneenika,48d 14:24:10,Initial,Y,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,,,,
 3100mi,W,tsai-wen-ya,45d 12:28:44,GOMU,Y,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,,,,
 ns-500km,M,kouros-yiannis,2d 10:00:50,Initial,Y,GRE,"Colac, AUS",2005-11-20,2005-11-26,track,Y,,,
@@ -445,7 +445,7 @@ ns-5200km,M,oren-kobi,50d 22:27:39,GOMU,Y,ISR,"Verona, ITA",2025-09-05,2025-11-0
 ns-5300km,M,oren-kobi,51d 22:20:56,GOMU,Y,ISR,"Verona, ITA",2025-09-05,2025-11-05,road,,,,
 ns-5400km,M,oren-kobi,52d 21:22:30,GOMU,Y,ISR,"Verona, ITA",2025-09-05,2025-11-05,road,,,,
 ns-5500km,M,oren-kobi,54d 00:47:00,GOMU,Y,ISR,"Verona, ITA",2025-09-05,2025-11-05,road,,,,
-48h,W,zakrzewski-joanna,411.458,IAU,,GBR,"Taipei, TPE",2023-02-10,2023-02-12,road,,,,"Superseded record, recovered from the records spreadsheet history"
+48h,W,zakrzewski-joanna,411.458,IAU,Y,GBR,"Taipei, TPE",2023-02-10,2023-02-12,road,,,,"Superseded record, recovered from the records spreadsheet history"
 48h,W,lamothe-francoise,305.820,IAU,,FRA,"Montauban, FRA",1986-03-14,1986-03-16,track,,,,"Superseded record, recovered from the records spreadsheet history"
 48h,W,biondic-erlinda,103 mi,IAU,,CAN,"Augusta, NJ, USA",2022-05-09,2022-05-11,road,,,,"Superseded record, recovered from the records spreadsheet history"
 48h,M,fudali-bartosz,397.619,IAU,,POL,"Taipei, TPE",2023-02-10,2023-02-12,road,,,,"Superseded record, recovered from the records spreadsheet history"
@@ -509,3 +509,68 @@ ns-500km,W,rex-stine,2d 23:03:24,Initial,Y,DEN,"Aabybro, DEN",2023-08-17,2023-08
 1000km,M,byambaa-budjargal,7d 14:15:24,Initial,,MGL,"New York, NY, USA",2018-04-17,2018-04-27,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
 1000km,M,boussiquet-jean-gilles,5d 18:39:55,Initial,,FRA,"La Rochelle, FRA",1992-11-17,1992-11-23,indoor,Y,,,"Superseded record, recovered from the records spreadsheet history"
 1000km,M,glazkov-vladimir,9d 05:59:33,Initial,,RUS,"New York, NY, USA",2004-06-13,2004-08-05,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+48h,W,marshall-mary,119 mi,pre-GOMU,Y,USA,"New York, NY, USA",1876,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,la-chapelle-exilda,142 mi,pre-GOMU,Y,CAN,"New York, NY, USA",1879,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,tobias-sarah,154.5 mi,pre-GOMU,Y,USA,"New York, NY, USA",1879,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,howard-amy,165 mi,pre-GOMU,Y,USA,"San Francisco, CA, USA",1880,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,sayer-anne,182.7 mi,pre-GOMU,Y,GBR,GBR,1982,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,paul-cox-rosalind,186.3 mi,pre-GOMU,Y,GBR,"Nottingham, GBR",1982-08-22,1982-08-24,track,Y,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,robinson-eleanor,201.5 mi,pre-GOMU,Y,GBR,"Montauban, FRA",1984-03-16,1984-03-18,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,robinson-eleanor,207.5 mi,pre-GOMU,Y,GBR,"Montauban, FRA",1985-03-15,1985-03-17,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,touchard-arlette,215.8 mi,pre-GOMU,Y,FRA,"Montauban, FRA",1986-03-14,1986-03-16,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,walker-hilary,227.7 mi,pre-GOMU,Y,GBR,"Blackpool, GBR",1988-11-05,1988-11-07,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,inagaki-sumie,382.379,pre-GOMU,Y,JPN,"Surgères, FRA",2006-05-12,2006-05-14,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,inagaki-sumie,382.702,pre-GOMU,Y,JPN,"Surgères, FRA",2008-05-16,2008-05-18,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,kudo-mami,385.116,pre-GOMU,Y,JPN,"Surgères, FRA",2009-05-22,2009-05-24,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,inagaki-sumie,397.103,pre-GOMU,Y,JPN,"Surgères, FRA",2010-05-21,2010-05-23,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,bereznowska-patrycja,401.000,pre-GOMU,Y,POL,"Athens, GRE",2018-01-26,2018-01-28,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,bereznowska-patrycja,403.320,pre-GOMU,Y,POL,"Pabianice, POL",2022-05-13,2022-05-15,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,oleary-daniel,207.5 mi,pre-GOMU,Y,USA,"London, GBR",1877,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,brown-henry,221 mi,pre-GOMU,Y,GBR,"London, GBR",1879,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,brown-henry,225 mi,pre-GOMU,Y,GBR,"London, GBR",1879,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,brown-henry,225.1 mi,pre-GOMU,Y,GBR,"London, GBR",1880,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,rowell-charles,248.4 mi,pre-GOMU,Y,GBR,"London, GBR",1880,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,rowell-charles,258.3 mi,pre-GOMU,Y,GBR,"New York, NY, USA",1882,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,zabalo-ramon,420.000,pre-GOMU,Y,FRA,"Montauban, FRA",1984-03,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,kouros-yiannis,429.014,pre-GOMU,Y,GRE,"New York, NY, USA",1984-07-02,1984-07-04,,Y,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,kouros-yiannis,452.270,pre-GOMU,Y,GRE,"Montauban, FRA",1985-03-15,1985-03-17,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,M,kouros-yiannis,470.781,pre-GOMU,Y,GRE,"Surgères, FRA",1995-05-06,1995-05-08,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,marshall-mary,233 mi,pre-GOMU,Y,USA,"Chicago, IL, USA",1876-02,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,rose-millie,256 mi,pre-GOMU,Y,USA,"Toledo, OH, USA",1876-03,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,marshall-mary,300 mi,pre-GOMU,Y,USA,"Chicago, IL, USA",1876-03,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,von-hillern-bertha,323 mi,pre-GOMU,Y,GER,"New York, NY, USA",1876-11,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,von-berg-bertha,372 mi,pre-GOMU,Y,USA,"New York, NY, USA",1879-04,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,howard-amy,393 mi,pre-GOMU,Y,USA,"New York, NY, USA",1879-12,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,howard-amy,409.1 mi,pre-GOMU,Y,USA,"San Francisco, CA, USA",1880-05,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,robinson-eleanor,409.6 mi,pre-GOMU,Y,GBR,"Nottingham, GBR",1983-07-31,1983-08-06,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,barrett-christine,678.740,pre-GOMU,Y,GBR,"Stoke-on-Trent, GBR",1984-05-20,1984-05-26,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,hanudel-mary,680.751,pre-GOMU,Y,USA,"Pennsauken, NJ, USA",1984-06-17,1984-06-23,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,robinson-eleanor,743.771,pre-GOMU,Y,GBR,"New York, NY, USA",1984-07-02,1984-07-08,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,couhe-edith,760.800,pre-GOMU,Y,FRA,"La Rochelle, FRA",1984-10-04,1984-10-10,indoor,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,robinson-eleanor,808.800,pre-GOMU,Y,GBR,"Colac, AUS",1986-02-24,1986-03-02,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,robinson-eleanor,838.800,pre-GOMU,Y,GBR,"Colac, AUS",1987-11-16,1987-11-22,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,W,robinson-eleanor,866.800,pre-GOMU,Y,GBR,"Colac, AUS",1989-11-13,1989-11-19,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,weston-edward-payson,500 mi,pre-GOMU,Y,USA,"Newark, NJ, USA",1874-12,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,oleary-daniel,503.3 mi,pre-GOMU,Y,USA,"Chicago, IL, USA",1875-11,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,oleary-daniel,519.9 mi,pre-GOMU,Y,USA,"London, GBR",1877-04,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,oleary-daniel,520.2 mi,pre-GOMU,Y,USA,"London, GBR",1878-11,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,corkey-william,521.2 mi,pre-GOMU,Y,GBR,"London, GBR",1878-11,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,brown-henry,542.2 mi,pre-GOMU,Y,GBR,"London, GBR",1879-04,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,weston-edward-payson,550 mi,pre-GOMU,Y,USA,"London, GBR",1879-06,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,brown-henry,553 mi,pre-GOMU,Y,GBR,"London, GBR",1880-02,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,hart-frank,565 mi,pre-GOMU,Y,USA,"New York, NY, USA",1880-04,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,rowell-charles,566 mi,pre-GOMU,Y,GBR,"London, GBR",1880-11,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,hughes-john,568.4 mi,pre-GOMU,Y,USA,"New York, NY, USA",1881-01,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,vint-robert,578.2 mi,pre-GOMU,Y,USA,"New York, NY, USA",1881-05,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,fitzgerald-patrick,582 mi,pre-GOMU,Y,USA,"New York, NY, USA",1881-12,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,hazael-george,600.1 mi,pre-GOMU,Y,GBR,"New York, NY, USA",1882-03,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,fitzgerald-patrick,610.1 mi,pre-GOMU,Y,USA,"New York, NY, USA",1884-05,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,albert-james,621 mi,pre-GOMU,Y,USA,"New York, NY, USA",1888-02,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,littlewood-george,623.7 mi,pre-GOMU,Y,GBR,"New York, NY, USA",1888-11,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,kouros-yiannis,1022.868,pre-GOMU,Y,GRE,"New York, NY, USA",1984-07-02,1984-07-08,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,kouros-yiannis,1023.200,pre-GOMU,Y,GRE,"Colac, AUS",1984-11-26,1984-12-02,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,kouros-yiannis,1028.938,pre-GOMU,Y,GRE,"New York, NY, USA",1988-05-20,1988-05-25,,Y,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+6d,M,boussiquet-jean-gilles,1034.200,pre-GOMU,Y,FRA,"La Rochelle, FRA",1992-11-17,1992-11-23,indoor,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+3100mi,M,kelley-edward,47d 15:19:56,pre-GOMU,Y,USA,"New York, NY, USA",1997-06-12,1997-08-02,road,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+3100mi,M,sipos-istvan,46d 17:02:06,pre-GOMU,Y,HUN,"New York, NY, USA",1998-06-13,1998-08-03,road,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+3100mi,W,beckjord-amy-suprabha,50d 02:09:56,pre-GOMU,Y,USA,"New York, NY, USA",1997-06-12,1997-08-02,road,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
