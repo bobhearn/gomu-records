@@ -1,0 +1,16 @@
+name: Weekly DUV check for possible new records
+on:
+  schedule:
+    - cron: "41 14 * * 1"   # Mondays, after the IAU check
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # A failed run (= possible records found) sends the repo owner GitHub's failure email.
+      # The run's summary page shows the list.
+      - run: python scripts/duv_check.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash -o pipefail {0}

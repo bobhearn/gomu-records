@@ -48,6 +48,10 @@ To print or save a PDF, use the browser's Print on the Standard or Non-standard 
 Compares IAU's 48h and 6-day records with ours and lists differences. It also runs every Monday on GitHub;
 a failed run means there is something to review.
 
+## DUV check
+
+Every Monday, `scripts/duv_check.py` reads DUV's rankings for this year and last year at 72 hours, 10 days, 1000 km and 1000 miles, and lists any mark that beats a current GOMU record, overall or in its age group, or would be the first in an age group. If it finds any, the run fails, so GitHub emails you; the run's summary page has the list, with links to DUV. Nothing changes by itself: a mark goes into `marks.csv` only once ratified. To stop a mark being reported (one you have dealt with or decided against), add its DUV event and runner ids to `data/duv_ignore.csv`. Run it any time from the repository's Actions tab ("Run workflow"), or locally with `python scripts/duv_check.py 2025 2026`.
+
 ## Links into the site
 
 `#standard`, `#std-6d`, `#nonstandard`, `#ns-miles`, `#athlete-rex-stine`, `#prog-48h-W-overall`, `#prog-6d-M-60`
