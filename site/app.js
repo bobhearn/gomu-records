@@ -147,7 +147,7 @@ function progression(fid, sex, cat) {
   <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>
   ${cur ? `<div><div class="big">${esc(markText(f, cur))}</div><div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
   <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a></p>
-  <p class="note">Progression of ratified records entered so far, newest first. Earlier history has not been added yet for most categories.</p>` +
+  <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU') ? ' Marks labelled pre-GOMU are historical world records from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year.' : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th><th class="n">Mark</th><th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`, 'Record progression', 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
 }
 const secs = t => { const m = t.match(/(?:(\d+)d )?(\d+):(\d+):(\d+)/); return ((+(m[1] || 0) * 24 + +m[2]) * 60 + +m[3]) * 60 + +m[4]; };
