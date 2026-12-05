@@ -128,8 +128,7 @@ def main(years):
                 for x in parse_list(html):
                     if (x["val"] > 0) != fid.endswith(("h", "d")):   # a distance list for 72h/10d, a time list otherwise
                         continue
-                    if (x["event"], x["runner"]) in ignore:
-                        continue
+                    x["ignored"] = (x["event"], x["runner"]) in ignore
                     slack = SAME_ATHLETE_SLACK_KM if x["val"] > 0 else SAME_ATHLETE_SLACK_SEC
                     # already in our data (any status), allowing for small differences in the figures
                     if any(x["runner"] in duv_of[m["a"]] and abs(value(m) - x["val"]) <= slack for m in ours):
@@ -145,6 +144,14 @@ def main(years):
                             continue
                         found.append((fid, sex, cat, x, cur[0] if cur else None))
 
+    # Report only the best candidate in each category: a lesser one is no record either way,
+    # and a category whose best candidate is on the ignore list has nothing new.
+    best = {}
+    for f in found:
+        k = f[:3]
+        if k not in best or f[3]["val"] > best[k][3]["val"]:
+            best[k] = f
+    found = [f for f in best.values() if not f[3]["ignored"]]
     if not found:
         print(f"DUV check ({', '.join(map(str, years))}): nothing new. 72h, 10d, 1000 km and 1000 mi checked.")
         return 0
