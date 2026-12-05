@@ -8,6 +8,16 @@ The records live in three CSV files; everything on the website is generated from
 | `data/marks.csv` | ratified (or pending) mark | Never delete a superseded record: add the new one and the old one moves into the progression. |
 | `data/formats.csv` | format / checkpoint | Standard formats and every non-standard checkpoint. `ratified_by` = IAU for formats where GOMU follows IAU; `age_groups` = N for formats without age-group records. To drop a format entirely, delete its line and its marks. |
 
+## What belongs in the tables
+
+Only three kinds of marks go into `marks.csv`:
+
+- marks ratified by GOMU, or by IAU for 48 hours and 6 days;
+- GOMU's `Initial` marks, the best marks known when GOMU began keeping records;
+- `pre-GOMU` historical marks from before modern record-keeping, such as Davy Crockett's progressions.
+
+DUV is for cross-checking only (dates, venues, birth dates, and athlete IDs). Its all-time lists include marks that were never ratified or could not be, so a mark is never added just because DUV ranks it as a best.
+
 ## Adding a record
 
 Add one line to `marks.csv`:
