@@ -86,7 +86,9 @@ def main():
     for i, a in enumerate(read("athletes.csv"), 2):
         if a["id"] in athletes:
             problem(f"athletes.csv line {i}: duplicate id {a['id']}")
-        a["dob_d"] = parse_date(a["dob"], f"athletes.csv line {i}")
+        # A bare year (e.g. "1953") is allowed when DUV hides the full date of birth
+        a["dob_y"] = int(a["dob"]) if a["dob"].isdigit() and len(a["dob"]) == 4 else None
+        a["dob_d"] = None if a["dob_y"] else parse_date(a["dob"], f"athletes.csv line {i}")
         athletes[a["id"]] = a
 
     marks = []
@@ -109,7 +111,14 @@ def main():
         if start and end and end < start:
             problem(f"{where}: end date before start date")
         age = age_at(a["dob_d"], start)
+        if a["dob_y"] and start:
+            lo, hi = start.year - a["dob_y"] - 1, start.year - a["dob_y"]
+            if lo // 5 != hi // 5:
+                problem(f"{where}: only the birth year of {a['id']} is known, and the age group is ambiguous")
+            age = lo
         ag = (age // 5) * 5 if age is not None and age >= 35 else None
+        if a["dob_y"]:
+            age = None   # exact age unknown; the age group is still certain (checked above)
         marks.append(dict(
             id=len(marks), line=i, f=m["format"], sex=m["sex"], a=m["athlete"], val=val, **disp,
             status=m["status"], overall=m["overall"].upper() == "Y" or f["kind"] == "nonstandard",

@@ -1,6 +1,6 @@
 format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv_event,ratified,notes
 48h,M,mainix-gilbert,425.125,IAU,,FRA,"Surgères, FRA",1993-05-07,1993-05-09,track,,,,
-48h,M,kouros-yiannis,473.495,IAU,,GRE,"Surgères, FRA",1996-05-03,1996-05-05,track,,,,
+48h,M,kouros-yiannis,473.495,IAU,Y,GRE,"Surgères, FRA",1996-05-03,1996-05-05,track,,,,
 48h,M,kouros-yiannis,433.095,IAU,,GRE,"Ronne, DEN",2008-05-23,2008-05-25,road,,,,
 48h,M,schwerk-wolfgang,378.916,IAU,,GER,"Balatonfüred, HUN",2016-05-07,2016-05-13,road,Y,,,
 48h,M,milev-radi,316.648,IAU,,BUL,"Kladno, CZE",2018-09-21,2018-09-23,road,,,,
@@ -19,7 +19,7 @@ format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv
 48h,W,berces-edit,369.749,IAU,,HUN,"Surgères, FRA",2003-05-02,2003-05-04,track,,,,
 48h,W,eremina-galina,357.987,IAU,,RUS,"Surgères, FRA",2009-05-22,2009-05-24,track,,,,
 48h,W,bauer-edda-hanna,257.053,IAU,,GER,"Kladno, CZE",2017-07-21,2017-07-23,road,,,,
-48h,W,herron-camille,435.336,IAU,,USA,"Hackett, AUS",2023-03-24,2023-03-26,track,,,,
+48h,W,herron-camille,435.336,IAU,Y,USA,"Hackett, AUS",2023-03-24,2023-03-26,track,,,,
 48h,W,dinges-ursula,197.106,IAU,,GER,"Brugg, SUI",2023-09-15,2023-09-17,road,,,,
 48h,W,masanova-irina,434.912,Pending,,AIN/RUS,"Balatonfüred, HUN",2024-05-31,2024-06-02,road,,,,
 48h,W,rex-stine,435.564,Pending,,DEN,"Balatonfüred, HUN",2024-05-31,2024-06-02,road,,,,
@@ -54,7 +54,7 @@ format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv
 6d,M,boussiquet-jean-gilles,975.200,IAU,,FRA,"La Rochelle, FRA",1985-10-03,1985-10-09,indoor,,,,
 6d,M,mainix-gilbert,980.800,IAU,,FRA,"La Rochelle, FRA",1986-09-29,1986-10-05,indoor,,,,
 6d,M,mainix-gilbert,1007.600,IAU,,FRA,"La Rochelle, FRA",1992-11-17,1992-11-23,indoor,,,,
-6d,M,kouros-yiannis,1036.800,IAU,,AUS,"Colac, AUS",2005-11-20,2005-11-26,track,,,,
+6d,M,kouros-yiannis,1036.800,IAU,Y,AUS,"Colac, AUS",2005-11-20,2005-11-26,track,,,,
 6d,M,mauduit-christian,871.756,IAU,,FRA,"Phoenix, AZ, USA",2014-12-28,2015-01-03,road,,,,
 6d,M,schwerk-wolfgang,874.254,IAU,,GER,"Balatonfüred, HUN",2016-05-07,2016-05-13,road,,,,
 6d,M,winkley-donald,523.870,IAU,,USA,"Phoenix, AZ, USA",2018-12-28,2019-01-03,road,,,,
@@ -70,7 +70,7 @@ format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv
 6d,W,biondic-erlinda,251 mi,IAU,,CAN,"Augusta, NJ, USA",2022-05-09,2022-05-15,road,,,,
 6d,W,brown-sandra,610.064,IAU,,GBR,"Balatonfüred, HUN",2022-09-08,2022-09-14,road,,,,
 6d,W,gielen-silke,673.899,IAU,,GER,"Balatonfüred, HUN",2023-09-14,2023-09-20,road,,,,
-6d,W,herron-camille,901.768,IAU,,USA,"La Quinta, CA, USA",2024-03-06,2024-03-12,road,,,,
+6d,W,herron-camille,901.768,IAU,Y,USA,"La Quinta, CA, USA",2024-03-06,2024-03-12,road,,,,
 6d,W,brown-sandra,573.994,IAU,,GBR,"Konstantinovy Lazne, CZE",2024-04-20,2024-04-26,road,,,,
 6d,W,maraz-zsuzsanna,804.946,IAU,,HUN,"Balatonfüred, HUN",2024-09-05,2024-09-11,road,,,,
 6d,W,eckert-megan,970.685,Pending,,USA,"Vallon-Pont-d'Arc, FRA",2025-04-28,2025-05-04,road,,,,
@@ -89,7 +89,7 @@ format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv
 10d,M,heldenbrand-william-bill,325.854 mi,GOMU,,USA,"Milwaukee, WI, USA",2026-06-18,2026-06-28,road,,,,
 10d,M,stoltenborg-david,1343.025,GOMU,,DEN,"Aabybro, DEN",2026-08-20,2026-08-30,road,,,,
 10d,M,irrgang-michael,1132.998,GOMU,,GER,"Aabybro, DEN",2026-08-20,2026-08-30,road,,,,
-10d,W,barwick-sandra,807 mi,Initial,,NZL,"New York, NY, USA",1991-09-16,1991-09-26,road,Y,,,
+10d,W,barwick-sandra,807 mi,Initial,Y,NZL,"New York, NY, USA",1991-09-16,1991-09-26,road,Y,,,
 10d,W,cunningham-catherine-dipali,723 mi,Initial,,AUS,"New York, NY, USA",1996-04-25,1996-05-05,road,,,,
 10d,W,robinson-eleanor,1236.378,Initial,,GBR,"Nanango, AUS",1998-03-11,1998-03-26,track,Y,,,
 10d,W,khisamutdinova-svetlana-pratishruti,543 mi,Initial,,RUS,"New York, NY, USA",2006-04-24,2006-05-04,road,,,,
@@ -127,7 +127,7 @@ ns-500mi,W,eckert-megan,4d 15:08:25,GOMU,Y,USA,"Balatonfüred, HUN",2026-09-03,2
 2000mi,W,beckjord-amy-suprabha,32d 01:06:32,Initial,,USA,"New York, NY, USA",1999-06-20,1999-08-10,road,Y,,,
 2000mi,W,barnett-sarah,32d 04:33:37,Initial,,AUS,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,
 2000mi,W,mairer-paula-surasa,32d 03:12:15,Initial,,AUT,"New York, NY, USA",2015-06-14,2015-08-04,road,Y,,,
-2000mi,W,janakova-theresa-kaneenika,31d 05:54:14,Initial,,SVK,"New York, NY, USA",2016-06-19,2016-08-09,road,Y,,,
+2000mi,W,janakova-theresa-kaneenika,31d 05:54:14,Initial,Y,SVK,"New York, NY, USA",2016-06-19,2016-08-09,road,Y,,,
 2000mi,W,tsai-wen-ya,29d 12:25:21,GOMU,Y,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,Y,,,
 3000mi,M,schwerk-wolfgang,41d 05:40:30,Initial,,GER,"New York, NY, USA",2002-06-16,2002-08-06,road,Y,,,
 3000mi,M,schwerk-wolfgang,40d 03:21:31,Initial,,GER,"New York, NY, USA",2006-06-11,2006-08-10,road,Y,,,
@@ -138,7 +138,7 @@ ns-500mi,W,eckert-megan,4d 15:08:25,GOMU,Y,USA,"Balatonfüred, HUN",2026-09-03,2
 3000mi,W,beckjord-amy-suprabha,48d 04:03:14,Initial,,USA,"New York, NY, USA",1998-06-13,1998-08-03,road,Y,,,
 3000mi,W,barnett-sarah,48d 10:47:11,Initial,,AUS,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,
 3000mi,W,mairer-paula-surasa,47d 16:33:18,Initial,,AUT,"New York, NY, USA",2015-06-14,2015-08-04,road,Y,,,
-3000mi,W,janakova-theresa-kaneenika,47d 04:14:20,Initial,,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,Y,,,
+3000mi,W,janakova-theresa-kaneenika,47d 04:14:20,Initial,Y,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,Y,,,
 3000mi,W,tsai-wen-ya,44d 04:01:54,GOMU,Y,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,Y,,,
 3100mi,M,schwerk-wolfgang,42d 13:24:03,Initial,,GER,"New York, NY, USA",2002-06-16,2002-08-06,road,,,,
 3100mi,M,schwerk-wolfgang,41d 08:16:29,Initial,,GER,"New York, NY, USA",2006-06-11,2006-08-10,road,,,,
@@ -149,7 +149,7 @@ ns-500mi,W,eckert-megan,4d 15:08:25,GOMU,Y,USA,"Balatonfüred, HUN",2026-09-03,2
 3100mi,W,beckjord-amy-suprabha,49d 14:30:54,Initial,,USA,"New York, NY, USA",1998-06-13,1998-08-03,road,,,,
 3100mi,W,barnett-sarah,50d 03:55:08,Initial,,AUS,"New York, NY, USA",2014-06-15,2014-08-06,road,,,,
 3100mi,W,mairer-paula-surasa,49d 07:52:01,Initial,,AUT,"New York, NY, USA",2015-06-14,2015-08-04,road,,,,
-3100mi,W,janakova-theresa-kaneenika,48d 14:24:10,Initial,,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,,,,
+3100mi,W,janakova-theresa-kaneenika,48d 14:24:10,Initial,Y,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,,,,
 3100mi,W,tsai-wen-ya,45d 12:28:44,GOMU,Y,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,,,,
 ns-500km,M,kouros-yiannis,2d 10:00:50,Initial,Y,GRE,"Colac, AUS",2005-11-20,2005-11-26,track,Y,,,
 ns-500km,W,herron-camille,2d 14:50:17,GOMU,Y,USA,"La Quinta, CA, USA",2024-03-06,2024-03-12,road,Y,,,
@@ -170,7 +170,7 @@ ns-500km,W,herron-camille,2d 14:50:17,GOMU,Y,USA,"La Quinta, CA, USA",2024-03-06
 1000km,W,mairer-paula-surasa,9d 09:29:33,Initial,,AUT,"New York, NY, USA",2016-06-19,2016-08-09,road,Y,,,
 1000km,W,bauer-edda-hanna,12d 15:01:38,Initial,,GER,"Athens, GRE",2020-02-02,2020-02-15,road,Y,,,
 1000km,W,holder-yolanda,9d 22:09:30,GOMU,,USA,"New York, NY, USA",2025-04-19,2025-04-29,road,Y,,,
-1000km,W,rex-stine,6d 13:35:18,GOMU,,DEN,"Aabybro, DEN",2025-08-31,2025-09-10,road,,,,
+1000km,W,rex-stine,6d 13:35:18,GOMU,Y,DEN,"Aabybro, DEN",2025-08-31,2025-09-10,road,,,,
 1000km,W,eckert-megan,5d 19:55:46,GOMU,Y,USA,"Balatonfüred, HUN",2026-09-03,2026-09-09,road,Y,,,
 2000km,M,jakelaitis-rimas,15d 10:06:02,Initial,Y,LTU,"New York, NY, USA",2000-09-04,2000-09-23,road,Y,,,
 2000km,M,glazkov-vladimir,19d 17:28:17,Initial,,RUS,"New York, NY, USA",2004-06-13,2004-08-05,road,Y,,,
@@ -195,7 +195,7 @@ ns-500km,W,herron-camille,2d 14:50:17,GOMU,Y,USA,"La Quinta, CA, USA",2024-03-06
 3000km,W,beckjord-amy-suprabha,29d 11:01:39,Initial,,USA,"New York, NY, USA",1998-06-13,1998-08-03,road,Y,,,
 3000km,W,barnett-sarah,30d 00:21:34,Initial,,AUS,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,
 3000km,W,mairer-paula-surasa,29d 09:05:13,Initial,,AUT,"New York, NY, USA",2016-06-16,2016-08-06,road,Y,,,
-3000km,W,janakova-theresa-kaneenika,29d 03:10:18,Initial,,SVK,"New York, NY, USA",2016-06-19,2016-08-09,road,Y,,,
+3000km,W,janakova-theresa-kaneenika,29d 03:10:18,Initial,Y,SVK,"New York, NY, USA",2016-06-19,2016-08-09,road,Y,,,
 3000km,W,tsai-wen-ya,27d 13:20:02,GOMU,Y,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,Y,,,
 4000km,M,schwerk-wolfgang,33d 17:28:24,Initial,,GER,"New York, NY, USA",2002-06-16,2002-08-06,road,Y,,,
 4000km,M,schwerk-wolfgang,32d 14:15:33,Initial,,GER,"New York, NY, USA",2006-06-11,2006-08-10,road,Y,,,
@@ -207,7 +207,7 @@ ns-500km,W,herron-camille,2d 14:50:17,GOMU,Y,USA,"La Quinta, CA, USA",2024-03-06
 4000km,W,beckjord-amy-suprabha,39d 12:59:30,Initial,,USA,"New York, NY, USA",1998-06-13,1998-08-03,road,Y,,,
 4000km,W,barnett-sarah,40d 00:33:39,Initial,,AUS,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,
 4000km,W,mairer-paula-surasa,39d 15:18:05,Initial,,AUT,"New York, NY, USA",2015-06-14,2015-08-04,road,Y,,,
-4000km,W,janakova-theresa-kaneenika,39d 04:08:48,Initial,,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,Y,,,
+4000km,W,janakova-theresa-kaneenika,39d 04:08:48,Initial,Y,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,Y,,,
 4000km,W,tsai-wen-ya,36d 14:41:27,GOMU,Y,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,Y,,,
 5000km,M,schwerk-wolfgang,42d 15:45:29,Initial,,GER,"New York, NY, USA",2002-06-16,2002-08-06,road,Y,,,
 5000km,M,schwerk-wolfgang,41d 10:15:48,Initial,,GER,"New York, NY, USA",2006-06-11,2006-08-10,road,Y,,,
@@ -218,7 +218,7 @@ ns-500km,W,herron-camille,2d 14:50:17,GOMU,Y,USA,"La Quinta, CA, USA",2024-03-06
 5000km,W,beckjord-amy-suprabha,49d 16:50:45,Initial,,USA,"New York, NY, USA",1998-06-13,1998-08-03,road,Y,,,
 5000km,W,barnett-sarah,50d 06:42:43,Initial,,AUS,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,
 5000km,W,mairer-paula-surasa,49d 10:39:01,Initial,,AUT,"New York, NY, USA",2015-06-14,2015-08-04,road,Y,,,
-5000km,W,janakova-theresa-kaneenika,48d 17:41:49,Initial,,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,Y,,,
+5000km,W,janakova-theresa-kaneenika,48d 17:41:49,Initial,Y,SVK,"New York, NY, USA",2017-06-18,2017-08-08,road,Y,,,
 5000km,W,tsai-wen-ya,45d 14:56:42,GOMU,Y,TPE,"New York, NY, USA",2023-08-30,2023-10-20,road,Y,,,
 ns-4d,M,kouros-yiannis,751.000,Initial,Y,GRE,"Colac, Vic, AUS",1984-11-26,1984-11-30,track,,,,
 ns-4d,W,eckert-megan,714.069,GOMU,Y,USA,"Balatonfüred, HUN",2026-09-03,2026-09-09,road,,,,
@@ -445,3 +445,67 @@ ns-5200km,M,oren-kobi,50d 22:27:39,GOMU,Y,ISR,"Verona, ITA",2025-09-05,2025-11-0
 ns-5300km,M,oren-kobi,51d 22:20:56,GOMU,Y,ISR,"Verona, ITA",2025-09-05,2025-11-05,road,,,,
 ns-5400km,M,oren-kobi,52d 21:22:30,GOMU,Y,ISR,"Verona, ITA",2025-09-05,2025-11-05,road,,,,
 ns-5500km,M,oren-kobi,54d 00:47:00,GOMU,Y,ISR,"Verona, ITA",2025-09-05,2025-11-05,road,,,,
+48h,W,zakrzewski-joanna,411.458,IAU,,GBR,"Taipei, TPE",2023-02-10,2023-02-12,road,,,,"Superseded record, recovered from the records spreadsheet history"
+48h,W,lamothe-francoise,305.820,IAU,,FRA,"Montauban, FRA",1986-03-14,1986-03-16,track,,,,"Superseded record, recovered from the records spreadsheet history"
+48h,W,biondic-erlinda,103 mi,IAU,,CAN,"Augusta, NJ, USA",2022-05-09,2022-05-11,road,,,,"Superseded record, recovered from the records spreadsheet history"
+48h,M,fudali-bartosz,397.619,IAU,,POL,"Taipei, TPE",2023-02-10,2023-02-12,road,,,,"Superseded record, recovered from the records spreadsheet history"
+48h,M,kouros-yiannis,443.337,IAU,,GRE,"Surgères, FRA",2004-05-28,2004-05-30,track,,,,"Superseded record, recovered from the records spreadsheet history"
+48h,M,mainix-christian,324.640,IAU,,FRA,"Köln, GER",2004-07-09,2004-07-11,road,,,,"Superseded record, recovered from the records spreadsheet history"
+48h,M,winkley-donald,219.370,IAU,,USA,"Balatonfüred, HUN",2019-05-09,2019-05-15,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+48h,W,bauer-edda-hanna,235.130,IAU,,GER,"Kladno, CZE",2019-07-26,2019-07-28,road,,,,"Superseded record, recovered from the records spreadsheet history"
+48h,M,angiel-wladyslaw,182.751,IAU,,POL,"Pabianice, POL",2022-05-13,2022-05-15,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,herron-camille,550.542,GOMU,Y,USA,"La Quinta, CA, USA",2024-03-06,2024-03-12,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,rex-stine,505.615,GOMU,Y,DEN,"Aabybro, DEN",2023-08-17,2023-08-20,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,corino-marylou,271 mi,Initial,,CAN,"Augusta, NJ, USA",2014-05-15,2014-05-18,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,brown-viktoria,463.491,Initial,,CAN,"Henderson, NV, USA",2022-02-18,2022-02-21,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,brown-viktoria,471.631,GOMU,,CAN,"Policoro, ITA",2023-03-12,2023-03-18,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,gielen-silke,403.166,GOMU,,GER,"Balatonfüred, HUN",2017-05-04,2017-05-10,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,gielen-silke,373.508,GOMU,,GER,"Balatonfüred, HUN",2021-09-02,2021-09-08,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,holder-yolanda,362.741,Initial,,USA,"Milwaukee, WI, USA",2021-06-20,2021-06-26,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,miller-mary-ann,163.880,Initial,,USA,"Phoenix, AZ, USA",2016-12-31,2017-01-03,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,aistars-juli,379.000,Initial,,USA,"Phoenix, AZ, USA",2008-12-29,2009-01-01,track,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,maraz-zsuzsanna,452.814,Initial,,HUN,"Balatonfüred, HUN",2022-09-08,2022-09-14,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,arnault-francoise,313.311,Initial,,FRA,"Privas, FRA",2016-10-26,2016-10-29,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,W,bauer-edda-hanna,271.460,Initial,,GER,"Vallon-Pont-d'Arc, FRA",2023-04-15,2023-04-21,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,fudali-bartosz,529.522,GOMU,,POL,"Balatonfüred, HUN",2024-09-05,2024-09-08,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,fejes-joseph,530.504,Initial,,USA,"Phoenix, AZ, USA",2012-12-29,2013-01-01,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,fejes-joseph,541.830,GOMU,,USA,"Balatonfüred, HUN",2015-05-06,2015-05-12,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,kruglikov-anatolii,428.765,GOMU,,RUS,"Balatonfüred, HUN",2023-09-14,2023-09-20,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,milev-radi,308.315,GOMU,,BUL,"Balatonfüred, HUN",2023-09-14,2023-09-20,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,milev-radi,335.028,GOMU,,BUL,"Balatonfüred, HUN",2025-09-04,2025-09-10,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,biondic-george,398.723,Initial,,CAN,"Phoenix, AZ, USA",2012-12-29,2013-01-01,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,maranzina-aldo,291.108,Initial,,ITA,"Konstantinovy Lázně, CZE",2023-04-22,2023-04-28,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,gulbierz-marek,466.910,Initial,,POL,"Deventer, NED",2000-06-29,2000-07-02,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,heise-hans-peter,500.461,Initial,,GER,"Deventer, NED",2000-06-29,2000-07-02,road,,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,morel-jacques,363.000,Initial,,FRA,"Athens, GRE",2016-03-13,2016-03-19,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+72h,M,barnes-jim,205.435,Initial,,USA,"Alabaster, AL, USA",2023-10-26,2023-10-29,road,,,,"Superseded record, recovered from the records spreadsheet history"
+6d,W,barwick-sandra,883.631,IAU,Y,NZL,"Campbelltown, AUS",1990-11-18,1990-11-24,track,,,,"Superseded record, recovered from the records spreadsheet history"
+6d,W,david-bodet-christine,773.976,IAU,,FRA,"Erkrath, GER",2005-07-31,2005-08-06,road,,,,"Superseded record, recovered from the records spreadsheet history"
+6d,W,maraz-zsuzsanna,759.614,IAU,,HUN,"Balatonfüred, HUN",2022-09-08,2022-09-14,road,,,,"Superseded record, recovered from the records spreadsheet history"
+6d,W,bauer-edda-hanna,516.718,IAU,,GER,"Policoro, ITA",2019-09-16,2019-09-22,road,,,,"Superseded record, recovered from the records spreadsheet history"
+6d,M,kettle-drew,584.993,IAU,,AUS,"Colac, AUS",1995-11-19,1995-11-25,track,,,,"Superseded record, recovered from the records spreadsheet history"
+6d,M,malena-alessio,731.704,IAU,,ITA,"Policoro, ITA",2018-09-10,2018-09-16,road,,,,"Superseded record, recovered from the records spreadsheet history"
+10d,W,hepworth-annabel,1192.156,Initial,,AUS,"Phoenix, AZ, USA",2019-12-28,2020-01-07,road,,,,"Superseded record, recovered from the records spreadsheet history"
+10d,W,file-dianne-niribili,502 mi,Initial,,NZL,"New York, NY, USA",2011-04-18,2011-04-28,road,,,,"Superseded record, recovered from the records spreadsheet history"
+10d,M,byambaa-budjargal,1304.212,Initial,,MGL,"New York, NY, USA",2018-04-17,2018-04-27,road,,,,"Superseded record, recovered from the records spreadsheet history"
+10d,M,vidal-jean-louis,1099.718,Initial,,FRA,"Policoro, ITA",2021-03-03,2021-03-20,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+10d,M,bazzana-lucio,1082.676,Initial,,ITA,"Policoro, ITA",2021-09-22,2021-10-02,road,,,,"Superseded record, recovered from the records spreadsheet history"
+10d,M,jermolajevs-georgis,593.526,Initial,,LAT,"New York, NY, USA",2018-04-17,2018-04-27,road,,,,"Superseded record, recovered from the records spreadsheet history"
+10d,M,dickey-william,426.613,Initial,,USA,"Phoenix, AZ, USA",2019-12-28,2020-01-07,road,,,,"Superseded record, recovered from the records spreadsheet history"
+10d,M,cleary-joe,480.705,GOMU,,CAN,"Milwaukee, WI, USA",2024-06-13,2024-06-23,road,,,,"Superseded record, recovered from the records spreadsheet history"
+ns-500mi,W,barwick-sandra,5d 10:59:59,Initial,Y,NZL,"Campbelltown, AUS",1990-11-18,1990-11-24,track,Y,,,"Superseded record, recovered from the records spreadsheet history"
+ns-500mi,W,herron-camille,4d 22:19:17,GOMU,Y,USA,"La Quinta, CA, USA",2024-03-06,2024-03-12,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+ns-500mi,W,eckert-megan,4d 21:40:05,GOMU,Y,USA,"Vallon-Pont-d'Arc, FRA",2025-04-28,2025-05-04,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+ns-500km,W,rex-stine,2d 23:03:24,Initial,Y,DEN,"Aabybro, DEN",2023-08-17,2023-08-20,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+1000mi,M,vidal-jean-louis,15d 10:38:09,Initial,,FRA,"Policoro, ITA",2021-03-03,2021-03-20,road,,,,"Superseded record, recovered from the records spreadsheet history"
+2000mi,M,sichel-william,33d 16:43:55,Initial,,GBR,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+3000mi,M,sichel-william,49d 05:50:15,Initial,,GBR,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+3100mi,M,sichel-william,50d 15:06:04,Initial,,GBR,"New York, NY, USA",2014-06-15,2014-08-06,road,,,,"Superseded record, recovered from the records spreadsheet history"
+3000km,M,sichel-william,31d 15:51:59,Initial,,GBR,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+4000km,M,sichel-william,41d 07:41:20,Initial,,GBR,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+5000km,M,sichel-william,50d 17:38:03,Initial,,GBR,"New York, NY, USA",2014-06-15,2014-08-06,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+1000km,W,mairer-paula-surasa,7d 16:08:37,Initial,Y,AUT,"New York, NY, USA",2002-09-16,2002-09-29,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+1000km,W,hepworth-annabel,8d 03:46:54,Initial,,AUS,"Phoenix, AZ, USA",2019-12-28,2020-01-07,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+1000km,M,byambaa-budjargal,7d 14:15:24,Initial,,MGL,"New York, NY, USA",2018-04-17,2018-04-27,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
+1000km,M,boussiquet-jean-gilles,5d 18:39:55,Initial,,FRA,"La Rochelle, FRA",1992-11-17,1992-11-23,indoor,Y,,,"Superseded record, recovered from the records spreadsheet history"
+1000km,M,glazkov-vladimir,9d 05:59:33,Initial,,RUS,"New York, NY, USA",2004-06-13,2004-08-05,road,Y,,,"Superseded record, recovered from the records spreadsheet history"
