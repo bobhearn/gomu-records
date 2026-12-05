@@ -76,7 +76,7 @@ function nonstandard(jump) {
   const fs = D.formats.filter(f => f.kind === 'nonstandard');
   const groups = ['Days', 'Miles', 'Kilometers'];
   app.innerHTML = `<div class="hero" style="background-image:url(img/band-nonstandard.jpg)"><h1>Non-standard multi-day marks</h1></div>
-  <p class="lede">Best marks at every day, every 100 miles and every 100 km not covered by a standard record. Click a sex label for that mark's progression.</p>
+  <p class="lede">Best marks at every day, every 100 miles and every 100 km not covered by a standard record. Click M or W in the Progression column to see how that mark has improved over time.</p>
   <p class="printonly">Updated ${esc(D.updated)}.</p>
   <nav class="index">${groups.map(g => `<a href="#ns-${g.toLowerCase()}">${g}</a>`).join('')}</nav>` +
   groups.map(g => {
@@ -88,12 +88,12 @@ function nonstandard(jump) {
         [...r.current.map(id => [sex, M[id], '']), ...r.pending.map(id => [sex, M[id], ' pend'])]));
       rs.forEach(([sex, m, cls], i) => {
         body += `<tr class="s${sex}${cls}${i === 0 ? ' grp' : ''}"${i === 0 ? ` id="${f.id}"` : ''}>${i === 0 ? `<td class="cat" rowspan="${rs.length}">${esc(f.name)}</td>` : ''}
-          <td class="sx"><a href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m)}
+          <td class="sx"><a class="prog" href="${progHref(f.id, sex, 'overall')}" title="${SEX[sex]}'s ${esc(f.name)} progression">${sex} ›</a></td>${markCells(f, m)}
           <td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
       });
     });
     return `<section class="fmt" id="ns-${g.toLowerCase()}">` +
-      wrap(`<thead><tr><th>Mark at</th><th></th>${markHead(gf[0])}<th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
+      wrap(`<thead><tr><th>Mark at</th><th>Progression</th>${markHead(gf[0])}<th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
         `Marks at every ${g === 'Days' ? 'day' : g === 'Miles' ? '100 miles' : '100 km'}`, 'Ratified by GOMU', 'grouped') + '</section>';
   }).join('');
   if (jump) document.getElementById(jump)?.scrollIntoView();
