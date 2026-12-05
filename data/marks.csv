@@ -522,9 +522,9 @@ ns-500km,W,rex-stine,2d 23:03:24,Initial,Y,DEN,"Aabybro, DEN",2023-08-17,2023-08
 48h,W,inagaki-sumie,382.379,pre-GOMU,Y,JPN,"Surgères, FRA",2006-05-12,2006-05-14,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
 48h,W,inagaki-sumie,382.702,pre-GOMU,Y,JPN,"Surgères, FRA",2008-05-16,2008-05-18,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
 48h,W,kudo-mami,385.116,pre-GOMU,Y,JPN,"Surgères, FRA",2009-05-22,2009-05-24,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
-48h,W,inagaki-sumie,397.103,pre-GOMU,Y,JPN,"Surgères, FRA",2010-05-21,2010-05-23,track,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,inagaki-sumie,397.103,IAU,Y,JPN,"Surgères, FRA",2010-05-21,2010-05-23,track,,,,IAU-ratified world record
 48h,W,bereznowska-patrycja,401.000,pre-GOMU,Y,POL,"Athens, GRE",2018-01-26,2018-01-28,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
-48h,W,bereznowska-patrycja,403.320,pre-GOMU,Y,POL,"Pabianice, POL",2022-05-13,2022-05-15,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
+48h,W,bereznowska-patrycja,403.320,IAU,Y,POL,"Pabianice, POL",2022-05-13,2022-05-15,,,,,IAU-ratified world record
 48h,M,oleary-daniel,207.5 mi,pre-GOMU,Y,USA,"London, GBR",1877,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
 48h,M,brown-henry,221 mi,pre-GOMU,Y,GBR,"London, GBR",1879,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
 48h,M,brown-henry,225 mi,pre-GOMU,Y,GBR,"London, GBR",1879,,,,,,"World record progression compiled by Davy Crockett (ultrarunninghistory.com), as shown on gomu.org"
@@ -679,3 +679,11 @@ ns-2800km,W,beckjord-amy-suprabha,27d 11:47:57,Initial,Y,USA,"New York, USA",199
 ns-2900km,W,beckjord-amy-suprabha,28d 11:03:10,Initial,Y,USA,"New York, USA",1998-06-13,1998-07-11,road,,,,"Superseded mark, recovered from the non-standard spreadsheet history"
 ns-3100km,W,beckjord-amy-suprabha,30d 10:49:24,Initial,Y,USA,"New York, USA",1998-06-13,1998-07-13,road,,,,"Superseded mark, recovered from the non-standard spreadsheet history"
 ns-500km,W,robinson-eleanor,3d 05:53:46,Initial,Y,GBR,"Colac, AUS",1989-11-13,1989-11-16,track,,,,"Superseded mark, recovered from the older (pre-age-group) records spreadsheet"
+48h,W,fatton-julia,378.082,IAU,,GER,"Balatonfüred, HUN",2017-09-29,2017-10-01,road,,,,"IAU age-group record, from IAU records tables archived on the Wayback Machine (Oct 2020 to Feb 2024)"
+48h,W,macklow-barbara,162.187,IAU,,USA,"Phoenix, AZ, USA",2016-12-28,2016-12-30,road,,,,"IAU age-group record, from IAU records tables archived on the Wayback Machine (Oct 2020 to Feb 2024)"
+48h,M,mauduit-christian,327.753,IAU,,FRA,"Phoenix, AZ, USA",2014-12-28,2014-12-30,road,,,,"IAU age-group record, from IAU records tables archived on the Wayback Machine (Oct 2020 to Feb 2024)"
+48h,M,feller-horst,246.242,IAU,,GER,"Köln, GER",1999-07-09,1999-07-11,road,,,,"IAU age-group record, from IAU records tables archived on the Wayback Machine (Oct 2020 to Feb 2024)"
+6d,W,mower-amy,727.509,IAU,,USA,"Phoenix, AZ, USA",2018-12-28,2019-01-03,road,,,,"IAU age-group record, from IAU records tables archived on the Wayback Machine (Oct 2020 to Feb 2024)"
+6d,W,lamothe-francoise,648.404,IAU,,FRA,"Nottingham, GBR",1985-08-04,1985-08-10,track,,,,"IAU age-group record, from IAU records tables archived on the Wayback Machine (Oct 2020 to Feb 2024)"
+6d,W,bayer-else,552.890,IAU,,GER,"Erkrath, GER",2004-08-01,2004-08-07,road,,,,"IAU age-group record, from IAU records tables archived on the Wayback Machine (Oct 2020 to Feb 2024)"
+6d,W,klein-helen,600.290,IAU,,USA,"Gibson Ranch, CA, USA",1993-01-01,1993-01-07,road,,,,"IAU age-group record, from IAU records tables archived on the Wayback Machine (Oct 2020 to Feb 2024)"
