@@ -99,6 +99,7 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 .rec thead tr:not(.ttl) th{background:var(--headbg);text-align:left;font-weight:600;font-size:13px;padding:7px 10px;white-space:nowrap;color:var(--ink)}
 .rec td{padding:7px 10px;vertical-align:top}
 .rec td.n,.rec th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec thead tr:not(.ttl) th.n{text-align:right}
 .rec td.nw{white-space:nowrap}
 .rec td.cat{font-weight:600;white-space:nowrap}
 .rec td.cat a,.rec td a[title]{color:var(--blue);text-decoration:none}
