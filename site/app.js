@@ -27,6 +27,8 @@ const catLabel = (f, sex, cat) => cat === 'overall'
 const progHref = (fid, sex, cat) => `#prog-${fid}-${sex}-${cat}`;
 const athLink = id => `<a href="#athlete-${esc(id)}">${esc(A[id].name)}</a>`;
 // m.wb: an Initial age-group record that was only a pre-GOMU world best overall
+// place, linked to the race's DUV results where known
+const venue = m => m.duv_event ? `<a class="race" href="https://statistik.d-u-v.org/getresultevent.php?event=${encodeURIComponent(m.duv_event)}" target="_blank" rel="noopener" title="Race results on DUV">${esc(m.venue)}</a>` : esc(m.venue);
 const status = (m, overall) => { const s = overall && m.wb ? 'pre-GOMU' : m.status; return `<span class="st ${esc(s)}">${esc(s)}</span>`; };
 const surface = m => `${esc(m.surface || '')}${m.split ? ' <span class="split">split</span>' : ''}`;
 const markCells = (f, m) => f.measure === 'distance'
@@ -57,7 +59,7 @@ function stdTable(f, sex) {
 }
 function stdRow(f, m, cat, cls) {
   const a = A[m.a];
-  return `<tr class="${cls}">${cat}${markCells(f, m)}<td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="nw">${esc(born(a))}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+  return `<tr class="${cls}">${cat}${markCells(f, m)}<td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="nw">${esc(born(a))}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
 }
 function standard(jump) {
   const fs = D.formats.filter(f => f.kind === 'standard');
@@ -89,7 +91,7 @@ function nonstandard(jump) {
       rs.forEach(([sex, m, cls], i) => {
         body += `<tr class="s${sex}${cls}${i === 0 ? ' grp' : ''}"${i === 0 ? ` id="${f.id}"` : ''}>${i === 0 ? `<td class="cat" rowspan="${rs.length}">${esc(f.name)}</td>` : ''}
           <td class="sx"><a href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m)}
-          <td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+          <td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
       });
     });
     return `<section class="fmt" id="ns-${g.toLowerCase()}">` +
@@ -127,7 +129,7 @@ function ageGroup(sex, cat) {
     `${SEX[sex]} ${esc(cat)}–${+cat + 4}`, 'records in every standard format', sex) + '</section>';
 }
 function ageRow(f, m, fmt, cls) {
-  return `<tr class="${cls}">${fmt}<td class="n nw">${esc(markText(f, m))}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${status(m)}</td></tr>`;
+  return `<tr class="${cls}">${fmt}<td class="n nw">${esc(markText(f, m))}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${status(m)}</td></tr>`;
 }
 
 /* ---------- athlete ---------- */
@@ -150,7 +152,7 @@ function athlete(id) {
         `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>`).join(' ');
     const fmtHref = f.kind === 'standard' ? `#std-${f.id}-${m.sex}` : `#${f.id}`;
     return `<tr class="${m.status === 'Pending' ? 'pend' : ''}"><td class="nw fmtl"><a href="${fmtHref}" title="Current records for this format">${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)}</a></td><td class="nw">${catHtml}</td>
-      <td class="n nw">${esc(markText(f, m))}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+      <td class="n nw">${esc(markText(f, m))}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
   }).join('');
   const duvIds = (a.duv || '').split(/\s+/).filter(Boolean);
   const duv = duvIds.length ? duvIds.map((d, i) => `<a href="https://statistik.d-u-v.org/getresultperson.php?runner=${encodeURIComponent(d)}" target="_blank" rel="noopener">${i ? 'DUV (second entry)' : 'DUV results'} ↗</a>`).join('') : '<span>DUV profile not yet linked</span>';
@@ -176,7 +178,7 @@ function progression(fid, sex, cat) {
     const prev = arr[i + 1];
     let imp = '';
     if (prev) imp = f.measure === 'distance' ? `+${(m.km - prev.km).toFixed(3)} km · +${(m.mi - prev.mi).toFixed(3)} mi` : `−${dur(secs(prev.time) - secs(m.time))}`;
-    return `<tr class="${i === 0 ? 'ovr' : ''}"><td class="nw">${esc(dates(m))}</td>${markCells(f, m)}<td class="n mute nw">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
+    return `<tr class="${i === 0 ? 'ovr' : ''}"><td class="nw">${esc(dates(m))}</td>${markCells(f, m)}<td class="n mute nw">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
   }).join('');
   app.innerHTML = `<p class="crumb"><a href="${back}">${f.kind === 'standard' ? 'Standard records' : 'Non-standard marks'}</a></p>
   <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>

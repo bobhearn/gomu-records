@@ -52,6 +52,10 @@ To print or save a PDF, use the browser's Print on the Standard or Non-standard 
 Compares IAU's 48h and 6-day records with ours and lists differences. It also runs every Monday on GitHub;
 a failed run means there is something to review.
 
+## Race links
+
+`duv_event` in `data/marks.csv` is the DUV event ID of the race; the site links each mark's place to that race's results. For a split, it is the DUV split event when DUV has one for that distance, otherwise the full race. Marks from the 1800s, and a few races DUV doesn't have yet, have none.
+
 ## DUV check
 
 Every Monday, `scripts/duv_check.py` reads DUV's rankings for this year and last year at 72 hours, 10 days, 1000 km and 1000 miles, and lists the best mark in each category that beats the current GOMU record, overall or in its age group, or would be the first in an age group. If it finds any, the run fails, so GitHub emails you; the run's summary page has the list, with links to DUV. Nothing changes by itself: a mark goes into `marks.csv` only once ratified. To stop a mark being reported (one you have dealt with or decided against), add its DUV event and runner ids to `data/duv_ignore.csv`. Run it any time from the repository's Actions tab ("Run workflow"), or locally with `python scripts/duv_check.py 2025 2026`.
