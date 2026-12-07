@@ -157,3 +157,4 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
   .rec tr.ttl span{font-size:12pt}
   a{text-decoration:none!important;color:#000!important}
 }
+.head .big2{font:600 clamp(20px,2.4vw,26px)/1.1 var(--hfont);color:var(--blue);font-variant-numeric:tabular-nums;margin-top:4px}

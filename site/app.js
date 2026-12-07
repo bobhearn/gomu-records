@@ -33,7 +33,7 @@ const markCells = (f, m) => f.measure === 'distance'
   ? `<td class="n">${esc(m.km)}</td><td class="n">${esc(m.mi)}</td>`
   : `<td class="n">${esc(m.time)}</td>`;
 const markHead = f => f.measure === 'distance' ? '<th class="n">km</th><th class="n">mi</th>' : '<th class="n">Time</th>';
-const markText = (f, m) => f.measure === 'distance' ? `${m.km} km` : m.time;
+const markText = (f, m) => f.measure === 'distance' ? `${m.km} km · ${m.mi} mi` : m.time;
 const wrap = (t, title, note = '', cls = '') => `<div class="scroll"><table class="rec ${cls}">${t.replace('<thead>', `<thead><tr class="ttl"><th colspan="20"><span>${title}</span>${note ? `<small>${note}</small>` : ''}</th></tr>`)}</table></div>`;
 
 /* ---------- standard records ---------- */
@@ -127,7 +127,7 @@ function ageGroup(sex, cat) {
     `${SEX[sex]} ${esc(cat)}–${+cat + 4}`, 'records in every standard format', sex) + '</section>';
 }
 function ageRow(f, m, fmt, cls) {
-  return `<tr class="${cls}">${fmt}<td class="n">${esc(markText(f, m))}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${status(m)}</td></tr>`;
+  return `<tr class="${cls}">${fmt}<td class="n nw">${esc(markText(f, m))}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${status(m)}</td></tr>`;
 }
 
 /* ---------- athlete ---------- */
@@ -150,7 +150,7 @@ function athlete(id) {
         `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>`).join(' ');
     const fmtHref = f.kind === 'standard' ? `#std-${f.id}-${m.sex}` : `#${f.id}`;
     return `<tr class="${m.status === 'Pending' ? 'pend' : ''}"><td class="nw fmtl"><a href="${fmtHref}" title="Current records for this format">${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)}</a></td><td class="nw">${catHtml}</td>
-      <td class="n">${esc(markText(f, m))}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+      <td class="n nw">${esc(markText(f, m))}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
   }).join('');
   const duvIds = (a.duv || '').split(/\s+/).filter(Boolean);
   const duv = duvIds.length ? duvIds.map((d, i) => `<a href="https://statistik.d-u-v.org/getresultperson.php?runner=${encodeURIComponent(d)}" target="_blank" rel="noopener">${i ? 'DUV (second entry)' : 'DUV results'} ↗</a>`).join('') : '<span>DUV profile not yet linked</span>';
@@ -175,15 +175,15 @@ function progression(fid, sex, cat) {
   const rows = list.slice().reverse().map((m, i, arr) => {
     const prev = arr[i + 1];
     let imp = '';
-    if (prev) imp = f.measure === 'distance' ? `+${(m.km - prev.km).toFixed(3)} km` : `−${dur(secs(prev.time) - secs(m.time))}`;
-    return `<tr class="${i === 0 ? 'ovr' : ''}"><td class="nw">${esc(dates(m))}</td><td class="n">${esc(markText(f, m))}</td><td class="n mute">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
+    if (prev) imp = f.measure === 'distance' ? `+${(m.km - prev.km).toFixed(3)} km · +${(m.mi - prev.mi).toFixed(3)} mi` : `−${dur(secs(prev.time) - secs(m.time))}`;
+    return `<tr class="${i === 0 ? 'ovr' : ''}"><td class="nw">${esc(dates(m))}</td>${markCells(f, m)}<td class="n mute nw">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.venue)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
   }).join('');
   app.innerHTML = `<p class="crumb"><a href="${back}">${f.kind === 'standard' ? 'Standard records' : 'Non-standard marks'}</a></p>
   <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>
-  ${cur ? `<div><div class="big">${esc(markText(f, cur))}</div><div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
+  ${cur ? `<div><div class="big">${esc(f.measure === 'distance' ? cur.km + ' km' : cur.time)}</div>${f.measure === 'distance' ? `<div class="big2">${esc(cur.mi)} mi</div>` : ''}<div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
   <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}</p>
   <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU' || (cat === 'overall' && m.wb)) ? ' Marks labelled pre-GOMU were world records before GOMU began keeping records. Most come from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year. Others are GOMU initial age-group records that had already lost the overall record when GOMU began.' : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
-  (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th><th class="n">Mark</th><th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`, 'Record progression', 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
+  (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`, 'Record progression', 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
 }
 const secs = t => { const m = t.match(/(?:(\d+)d )?(\d+):(\d+):(\d+)/); return ((+(m[1] || 0) * 24 + +m[2]) * 60 + +m[3]) * 60 + +m[4]; };
 const dur = s => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
