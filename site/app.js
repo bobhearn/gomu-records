@@ -183,7 +183,40 @@ function progression(fid, sex, cat) {
   ${cur ? `<div><div class="big">${esc(f.measure === 'distance' ? cur.km + ' km' : cur.time)}</div>${f.measure === 'distance' ? `<div class="big2">${esc(cur.mi)} mi</div>` : ''}<div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
   <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}</p>
   <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU' || (cat === 'overall' && m.wb)) ? ' Marks labelled pre-GOMU were world records before GOMU began keeping records. Most come from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year. Others are GOMU initial age-group records that had already lost the overall record when GOMU began.' : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
+  (cat === 'overall' && f.kind === 'standard' && list.length > 1 ? `<div class="pchart"><svg id="pchart" role="img" aria-label="Step chart of the world record over time"></svg></div>` : '') +
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`, 'Record progression', 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
+  progChart(list, f, sex);
+}
+/* step chart of an overall world record progression */
+let chartDraw = null;
+const chartRO = new ResizeObserver(() => chartDraw && chartDraw());
+function progChart(list, f, sex) {
+  const svg = document.getElementById('pchart');
+  if (!svg) { chartDraw = null; return; }
+  const dist = f.measure === 'distance';
+  const yr = m => { const [y, mo] = (m.start || '').split('-').map(Number); return y + (mo ? (mo - 1) / 12 : .5); };
+  const pts = list.map(m => [yr(m), dist ? +m.km : secs(m.time) / 86400]);
+  const now = new Date().getFullYear() + new Date().getMonth() / 12;
+  chartDraw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight, pl = 50, pr = 14, pt = 12, pb = 26;
+    let x0 = Math.floor(Math.min(...pts.map(p => p[0])) / 10) * 10;
+    let lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
+    const span = Math.max(hi - lo, dist ? 10 : .5); lo -= span * .08; hi += span * .08;
+    const X = v => pl + (v - x0) / (now - x0) * (W - pl - pr), Y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
+    const nice = r => [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(n => r / n <= 6) || 1000;
+    const ys = dist ? nice(hi - lo) : Math.max(1, Math.round(nice(hi - lo)));
+    let g = '';
+    for (let v = Math.ceil(lo / ys) * ys; v <= hi; v += ys) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${dist ? v + ' km' : v + 'd'}</text>`;
+    const xs = (now - x0) > 80 ? 20 : (now - x0) > 30 ? 10 : 5;
+    for (let v = Math.ceil(x0 / xs) * xs; v <= now; v += xs) if (W > 460 || v % (xs * 2) === 0) g += `<text x="${X(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`;
+    let d = `M${X(pts[0][0])},${Y(pts[0][1])}`;
+    for (let i = 1; i < pts.length; i++) d += `H${X(pts[i][0])}V${Y(pts[i][1])}`;
+    d += `H${X(now)}`;
+    g += `<path d="${d}" class="line"/>` + pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2"/>`).join('');
+    svg.innerHTML = g;
+  };
+  svg.style.setProperty('--sx', `var(--ttl${sex})`);
+  chartRO.observe(svg); chartDraw();
 }
 const secs = t => { const m = t.match(/(?:(\d+)d )?(\d+):(\d+):(\d+)/); return ((+(m[1] || 0) * 24 + +m[2]) * 60 + +m[3]) * 60 + +m[4]; };
 const dur = s => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
