@@ -17,7 +17,7 @@ A mark is ratified on a record application, or automatically in two cases: marks
 Only three kinds of marks go into `marks.csv`:
 
 - marks ratified by GOMU, or by IAU for 48 hours and 6 days;
-- GOMU's `Initial` marks, the best marks known when GOMU began keeping records;
+- GOMU's `Initial` marks, the best marks known when GOMU began keeping records, based largely on data obtained from statisticians Andy Milroy and Sahishnu Szczesiul;
 - `pre-GOMU` historical marks from before modern record-keeping, such as Davy Crockett's progressions.
 
 DUV is for cross-checking only (dates, venues, birth dates, and athlete IDs). Its all-time lists include marks that were never ratified or could not be, so a mark is never added just because DUV ranks it as a best.
