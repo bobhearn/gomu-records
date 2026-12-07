@@ -147,7 +147,8 @@ function athlete(id) {
     if (!hist && f.age_groups === 'Y' && m.ag != null) cats.push(String(m.ag));
     const holds = new Set((m.holds || []).map(h => h.split('/')[2]));
     const lab = c => hist || (c === 'overall' && m.wb) ? 'world best' : catLabel(f, m.sex, c);
-    const catHtml = m.status === 'Pending' ? '<span class="mute">pending</span>' :
+    // a pending mark names the records it would set, linked to their tables
+    const catHtml = m.status === 'Pending' ? cats.map(c => `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>`).join(' ') + ' <span class="mute">pending</span>' :
       cats.map(c => holds.has(c) ? `<a class="held" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>` :
         `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>`).join(' ');
     const fmtHref = f.kind === 'standard' ? `#std-${f.id}-${m.sex}` : `#${f.id}`;
