@@ -193,6 +193,14 @@ function progression(fid, sex, cat) {
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${pendRows}${rows}</tbody>`, 'Record progression', pendRows ? 'newest first · pending claims at the top, in grey' : 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
   progChart(list, f, sex);
 }
+// put the label where the line can't be: a rising record line leaves the lower right and upper left of any point empty
+const placeTip = (tip, px, y, W, rising) => {
+  const w = tip.offsetWidth, h = tip.offsetHeight, g = 12;
+  const opts = rising ? [[px + g, y + g], [px - g - w, y - g - h], [px + g, y - g - h], [px - g - w, y + g]]
+                      : [[px + g, y - g - h], [px - g - w, y + g], [px + g, y + g], [px - g - w, y - g - h]];
+  const [l, t] = opts.find(([l, t]) => l >= 0 && l + w <= W && t >= -20) || opts[0];
+  tip.style.left = Math.min(Math.max(l, 0), W - w) + 'px'; tip.style.top = t + 'px';
+};
 /* step chart of an overall world record progression */
 let chartDraw = null;
 const chartRO = new ResizeObserver(() => chartDraw && chartDraw());
@@ -236,8 +244,7 @@ function progChart(list, f, sex) {
     tip.innerHTML = `<b>${esc(D.athletes[m.a].name)}</b><br>${esc(dist ? `${m.km} km · ${m.mi} mi` : m.time)}<br><span>${esc(dates(m))}</span>`;
     tip.hidden = false;
     const box = svg.getBoundingClientRect(), px = (e.clientX ?? (box.left + (x1 + x2) / 2)) - box.left;
-    tip.style.left = Math.min(Math.max(px - tip.offsetWidth / 2, 0), box.width - tip.offsetWidth) + 'px';
-    tip.style.top = Math.max(y - tip.offsetHeight - 14, 0) + 'px';
+    placeTip(tip, px, y, box.width, dist);
   };
   svg.onpointermove = show; svg.onpointerdown = show;
   svg.onpointerleave = () => { document.querySelectorAll('.rec tr.hov').forEach(t => t.classList.remove('hov')); tip.hidden = true; svg.querySelector('.hl')?.setAttribute('d', ''); };
