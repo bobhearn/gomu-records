@@ -189,7 +189,7 @@ function progression(fid, sex, cat) {
   ${cur ? `<div><div class="big">${esc(f.measure === 'distance' ? cur.km + ' km' : cur.time)}</div>${f.measure === 'distance' ? `<div class="big2">${esc(cur.mi)} mi</div>` : ''}<div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
   <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}</p>
   <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU' || (cat === 'overall' && m.wb)) ? ' Marks labelled pre-GOMU were world records before GOMU began keeping records. Most come from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year. Others are GOMU initial age-group records that had already lost the overall record when GOMU began.' : ''}${list.some(m => m.status === 'Initial') ? ` ${cat !== 'overall' ? 'Age-group history begins with the' : 'Marks labelled Initial are the'} best marks known when GOMU began keeping records, based largely on data obtained from statisticians Andy Milroy and Sahishnu Szczesiul.` : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
-  (cat === 'overall' && f.kind === 'standard' && list.length > 1 ? `<div class="pchart"><svg id="pchart" role="img" aria-label="Step chart of the world record over time"></svg></div>` : '') +
+  (cat === 'overall' && f.kind === 'standard' && list.length > 1 ? `<div class="pchart"><svg id="pchart" role="img" aria-label="Step chart of the world record over time"></svg><div class="ctip" hidden></div></div>` : '') +
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${pendRows}${rows}</tbody>`, 'Record progression', pendRows ? 'newest first · pending claims at the top, in grey' : 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
   progChart(list, f, sex);
 }
@@ -219,8 +219,26 @@ function progChart(list, f, sex) {
     for (let i = 1; i < pts.length; i++) d += `H${X(pts[i][0])}V${Y(pts[i][1])}`;
     d += `H${X(now)}`;
     g += `<path d="${d}" class="line"/>` + pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2"/>`).join('');
+    // one invisible band per record, covering the time it stood, for the hover label
+    g += `<path class="hl" d=""/>` + pts.map((p, i) => { const x1 = X(p[0]), x2 = X(i + 1 < pts.length ? pts[i + 1][0] : now), y = Y(p[1]);
+      return `<rect class="hit" data-i="${i}" x="${x1 - 6}" y="${y - 10}" width="${Math.max(x2 - x1, 0) + 12}" height="20"/>`; }).join('');
     svg.innerHTML = g;
+    svg._seg = i => { const x1 = X(pts[i][0]), x2 = X(i + 1 < pts.length ? pts[i + 1][0] : now), y = Y(pts[i][1]); return [x1, x2, y]; };
   };
+  const tip = svg.parentNode.querySelector('.ctip');
+  const show = e => {
+    const r = e.target.closest && e.target.closest('rect.hit');
+    if (!r) { tip.hidden = true; svg.querySelector('.hl')?.setAttribute('d', ''); return; }
+    const m = list[+r.dataset.i], [x1, x2, y] = svg._seg(+r.dataset.i);
+    svg.querySelector('.hl').setAttribute('d', `M${x1},${y}H${x2}`);
+    tip.innerHTML = `<b>${esc(D.athletes[m.a].name)}</b><br>${esc(dist ? `${m.km} km · ${m.mi} mi` : m.time)}<br><span>${esc(dates(m))}</span>`;
+    tip.hidden = false;
+    const box = svg.getBoundingClientRect(), px = (e.clientX ?? (box.left + (x1 + x2) / 2)) - box.left;
+    tip.style.left = Math.min(Math.max(px - tip.offsetWidth / 2, 0), box.width - tip.offsetWidth) + 'px';
+    tip.style.top = Math.max(y - tip.offsetHeight - 14, 0) + 'px';
+  };
+  svg.onpointermove = show; svg.onpointerdown = show;
+  svg.onpointerleave = () => { tip.hidden = true; svg.querySelector('.hl')?.setAttribute('d', ''); };
   svg.style.setProperty('--sx', `var(--ttl${sex})`);
   chartRO.observe(svg); chartDraw();
 }
