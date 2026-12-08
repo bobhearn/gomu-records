@@ -10,7 +10,7 @@ The records live in three CSV files; everything on the website is generated from
 
 ## How GOMU ratifies marks
 
-A mark is ratified on a record application with supporting evidence, except for two cases: marks set at a GOMU World Championship and splits ratified by the IAU, such as four days in a 6-day race or 300 km in a 48-hour race. Once ratified by the IAU and certified lap splits are available they are considered valid. The spreadsheet's old "IAU split" status is recorded here as `GOMU`.
+A mark is ratified on a record application with supporting evidence, except for two cases: marks set at a GOMU World Championship and splits within records ratified by the IAU, such as four days in a 6-day race or 300 km in a 48-hour race. Once ratified by the IAU and certified lap splits are available, they are considered valid. The spreadsheet's old "IAU split" status is recorded here as `GOMU`.
 
 ## What belongs in the tables
 
