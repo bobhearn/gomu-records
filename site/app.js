@@ -191,7 +191,7 @@ function progression(fid, sex, cat) {
   <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU' || (cat === 'overall' && m.wb)) ? ' Marks labelled pre-GOMU were world records before GOMU began keeping records. Most come from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year. Others are GOMU initial age-group records that had already lost the overall record when GOMU began.' : ''}${list.some(m => m.status === 'Initial') ? ` ${cat !== 'overall' ? 'Age-group history begins with the' : 'Marks labelled Initial are the'} best marks known when GOMU began keeping records, based largely on data obtained from statisticians Andy Milroy and Sahishnu Szczesiul.` : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
   (cat === 'overall' && f.kind === 'standard' && list.length > 1 ? `<div class="pchart"><svg id="pchart" role="img" aria-label="Step chart of the world record over time"></svg><div class="ctip" hidden></div></div>` : '') +
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${pendRows}${rows}</tbody>`, 'Record progression', pendRows ? 'newest first · pending claims at the top, in grey' : 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
-  progChart(list, f, sex);
+  progChart(list, f, sex, pendIds.map(i => M[i]));
 }
 // put the label where the line can't be: a rising record line leaves the lower right and upper left of any point empty
 const placeTip = (tip, px, y, W, rising) => {
@@ -204,18 +204,19 @@ const placeTip = (tip, px, y, W, rising) => {
 /* step chart of an overall world record progression */
 let chartDraw = null;
 const chartRO = new ResizeObserver(() => chartDraw && chartDraw());
-function progChart(list, f, sex) {
+function progChart(list, f, sex, pend = []) {
   const svg = document.getElementById('pchart');
   if (!svg) { chartDraw = null; return; }
   const dist = f.measure === 'distance';
   const yr = m => { const [y, mo] = (m.start || '').split('-').map(Number); return y + (mo ? (mo - 1) / 12 : .5); };
   const pts = list.map(m => [yr(m), dist ? +m.km : secs(m.time) / 86400]);
+  const ppts = pend.map(m => [yr(m), dist ? +m.km : secs(m.time) / 86400]);
   const now = new Date().getFullYear() + new Date().getMonth() / 12;
   chartDraw = () => {
     const W = svg.clientWidth, H = svg.clientHeight, pl = 50, pr = 14, pt = 12, pb = 26;
     let x0 = Math.floor(Math.min(...pts.map(p => p[0])) / 10) * 10;
-    let lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
-    const span = Math.max(hi - lo, dist ? 10 : .5); lo -= span * .08; hi += span * .08;
+    let lo = Math.min(...pts.concat(ppts).map(p => p[1])), hi = Math.max(...pts.concat(ppts).map(p => p[1]));
+    const span = Math.max(hi - lo, dist ? 10 : .5); lo -= span * (ppts.length && !dist ? .3 : .08); hi += span * (ppts.length && dist ? .3 : .08);
     const X = v => pl + (v - x0) / (now - x0) * (W - pl - pr), Y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
     const nice = r => [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(n => r / n <= 6) || 1000;
     const ys = dist ? nice(hi - lo) : Math.max(1, Math.round(nice(hi - lo)));
@@ -228,14 +229,24 @@ function progChart(list, f, sex) {
     d += `H${X(now)}`;
     g += `<path d="${d}" class="line"/>` + pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2"/>`).join('');
     // one invisible band per record, covering the time it stood, for the hover label
+    // pending claims: a grey point with a dashed rise from the line, not part of the progression
+    const pendSvg = ppts.map((p, j) => { const cur = pts.filter(q => q[0] <= p[0]).pop() || pts[0];
+      return `<path class="pline" d="M${X(p[0])},${Y(cur[1])}V${Y(p[1])}"/><circle class="pdot" cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5"/><rect class="hit" data-p="${j}" x="${X(p[0]) - 9}" y="${Y(p[1]) - 9}" width="18" height="18"/>`; }).join('');
     g += `<path class="hl" d=""/>` + pts.map((p, i) => { const x1 = X(p[0]), x2 = X(i + 1 < pts.length ? pts[i + 1][0] : now), y = Y(p[1]);
       return `<rect class="hit" data-i="${i}" x="${x1 - 6}" y="${y - 10}" width="${Math.max(x2 - x1, 0) + 12}" height="20"/>`; }).join('');
-    svg.innerHTML = g;
+    svg.innerHTML = g + pendSvg;
     svg._seg = i => { const x1 = X(pts[i][0]), x2 = X(i + 1 < pts.length ? pts[i + 1][0] : now), y = Y(pts[i][1]); return [x1, x2, y]; };
   };
   const tip = svg.parentNode.querySelector('.ctip');
   const show = e => {
-    const r = e.target.closest && e.target.closest('rect.hit');
+    const pr = e.target.closest && e.target.closest('rect.hit[data-p]');
+    if (pr) { const m = pend[+pr.dataset.p]; svg.querySelector('.hl')?.setAttribute('d', ''); document.querySelectorAll('.rec tr.hov').forEach(t => t.classList.remove('hov'));
+      tip.innerHTML = `<b>${esc(D.athletes[m.a].name)}</b> · pending<br>${esc(dist ? `${m.km} km · ${m.mi} mi` : m.time)}<br><span>${esc(dates(m))}</span>`; tip.hidden = false;
+      const box = svg.getBoundingClientRect(), py = +pr.getAttribute('y') + 9, pxx = +pr.getAttribute('x') + 9;
+      // beside the point, on the side away from the edge, its bottom level with the point so it stays clear of the line below (or above, for times)
+      const w = tip.offsetWidth, h = tip.offsetHeight, l = pxx + 14 + w <= box.width ? pxx + 14 : pxx - 14 - w;
+      tip.style.left = Math.max(l, 0) + 'px'; tip.style.top = Math.max(dist ? py - h + 10 : py - 10, 0) + 'px'; return; }
+    const r = e.target.closest && e.target.closest('rect.hit[data-i]');
     document.querySelectorAll('.rec tr.hov').forEach(t => t.classList.remove('hov'));
     if (!r) { tip.hidden = true; svg.querySelector('.hl')?.setAttribute('d', ''); return; }
     document.querySelector(`.rec tr[data-k="${r.dataset.i}"]`)?.classList.add('hov');

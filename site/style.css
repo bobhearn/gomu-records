@@ -165,3 +165,4 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 .pchart .hit{fill:transparent;cursor:default}.pchart .hl{fill:none;stroke:var(--sx);stroke-width:6;stroke-linecap:round;opacity:.35;pointer-events:none}
 .pchart .ctip{position:absolute;pointer-events:none;background:var(--ink,#17181c);color:var(--bg,#fff);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 8px rgb(0 0 0/.2)}.pchart .ctip span{opacity:.8}
 .rec tr.hov td{background:var(--hit)!important}
+.pchart .pdot{fill:var(--bg);stroke:var(--pend);stroke-width:2.5}.pchart .pline{fill:none;stroke:var(--pend);stroke-width:1.5;stroke-dasharray:3 3}
