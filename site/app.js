@@ -179,7 +179,7 @@ function progression(fid, sex, cat) {
     const prev = arr[i + 1];
     let imp = '';
     if (prev) imp = f.measure === 'distance' ? `+${(m.km - prev.km).toFixed(3)} km · +${(m.mi - prev.mi).toFixed(3)} mi` : `−${dur(secs(prev.time) - secs(m.time))}`;
-    return `<tr class="${i === 0 ? 'ovr' : ''}"><td class="nw">${esc(dates(m))}</td>${markCells(f, m)}<td class="n mute nw">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
+    return `<tr class="${i === 0 ? 'ovr' : ''}" data-k="${arr.length - 1 - i}"><td class="nw">${esc(dates(m))}</td>${markCells(f, m)}<td class="n mute nw">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
   }).join('');
   // pending claims that would beat the current record: shown first, set apart, not counted in the progression
   const pendIds = ((D.tables[`${fid}/${sex}`] || []).find(r => r.cat === cat) || {}).pending || [];
@@ -228,7 +228,9 @@ function progChart(list, f, sex) {
   const tip = svg.parentNode.querySelector('.ctip');
   const show = e => {
     const r = e.target.closest && e.target.closest('rect.hit');
+    document.querySelectorAll('.rec tr.hov').forEach(t => t.classList.remove('hov'));
     if (!r) { tip.hidden = true; svg.querySelector('.hl')?.setAttribute('d', ''); return; }
+    document.querySelector(`.rec tr[data-k="${r.dataset.i}"]`)?.classList.add('hov');
     const m = list[+r.dataset.i], [x1, x2, y] = svg._seg(+r.dataset.i);
     svg.querySelector('.hl').setAttribute('d', `M${x1},${y}H${x2}`);
     tip.innerHTML = `<b>${esc(D.athletes[m.a].name)}</b><br>${esc(dist ? `${m.km} km · ${m.mi} mi` : m.time)}<br><span>${esc(dates(m))}</span>`;
@@ -238,7 +240,7 @@ function progChart(list, f, sex) {
     tip.style.top = Math.max(y - tip.offsetHeight - 14, 0) + 'px';
   };
   svg.onpointermove = show; svg.onpointerdown = show;
-  svg.onpointerleave = () => { tip.hidden = true; svg.querySelector('.hl')?.setAttribute('d', ''); };
+  svg.onpointerleave = () => { document.querySelectorAll('.rec tr.hov').forEach(t => t.classList.remove('hov')); tip.hidden = true; svg.querySelector('.hl')?.setAttribute('d', ''); };
   svg.style.setProperty('--sx', `var(--ttl${sex})`);
   chartRO.observe(svg); chartDraw();
 }
