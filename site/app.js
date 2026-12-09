@@ -25,6 +25,8 @@ const catLabel = (f, sex, cat) => cat === 'overall'
   ? (f.kind === 'standard' ? `${f.ratified_by} ${f.overall_label}` : 'WR')
   : `${sex}${cat}`;
 const progHref = (fid, sex, cat) => `#prog-${fid}-${sex}-${cat}`;
+const agesHref = (fid, sex) => `#ages-${fid}-${sex}`;
+const CHART_ICON = '<svg viewBox="0 0 20 20" width="24" height="24" aria-hidden="true"><path d="M2 17.5h16" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="3.5" y="5" width="3" height="11" rx=".5"/><rect x="8.5" y="8" width="3" height="8" rx=".5"/><rect x="13.5" y="11" width="3" height="5" rx=".5"/></svg>';
 const athLink = id => `<a href="#athlete-${esc(id)}">${esc(A[id].name)}</a>`;
 // m.wb: an Initial age-group record that was only a pre-GOMU world best overall
 // place, linked to the race's DUV results where known
@@ -54,8 +56,9 @@ function stdTable(f, sex) {
     for (const id of r.pending) body += stdRow(f, M[id], `<td class="cat">${esc(lab)}</td>`, ' pend');
   }
   const note = (f.ratified_by === 'IAU' ? 'GOMU follows IAU ratification' : 'Ratified by GOMU') + (f.age_groups === 'Y' ? '' : ' · no age-group records');
+  const chartBtn = f.age_groups === 'Y' ? `<a class="chartbtn" href="${agesHref(f.id, sex)}" title="Chart of the records across age groups" aria-label="Chart of ${esc(f.name)} ${SEX[sex]} records across age groups">${CHART_ICON}</a>` : '';
   return `<div class="anchor" id="std-${f.id}-${sex}"></div>` + wrap(`<thead><tr><th>Category</th>${markHead(f)}<th>Athlete</th><th>Nat.</th><th>Born</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
-    `<a href="${progHref(f.id, sex, 'overall')}">${esc(f.name)} ${SEX[sex]}</a>`, note, sex);
+    `<a href="${progHref(f.id, sex, 'overall')}">${esc(f.name)} ${SEX[sex]}</a>${chartBtn}`, note, sex);
 }
 function stdRow(f, m, cat, cls) {
   const a = A[m.a];
@@ -187,7 +190,7 @@ function progression(fid, sex, cat) {
   app.innerHTML = `<p class="crumb"><a href="${back}">${f.kind === 'standard' ? 'Standard records' : 'Non-standard marks'}</a></p>
   <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>
   ${cur ? `<div><div class="big">${esc(f.measure === 'distance' ? cur.km + ' km' : cur.time)}</div>${f.measure === 'distance' ? `<div class="big2">${esc(cur.mi)} mi</div>` : ''}<div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
-  <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}</p>
+  <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}${f.kind === 'standard' && f.age_groups === 'Y' ? `<a href="${agesHref(fid, sex)}">Chart across age groups</a>` : ''}</p>
   <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU' || (cat === 'overall' && m.wb)) ? ' Marks labelled pre-GOMU were world records before GOMU began keeping records. Most come from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year. Others are GOMU initial age-group records that had already lost the overall record when GOMU began.' : ''}${list.some(m => m.status === 'Initial') ? ` ${cat !== 'overall' ? 'Age-group history begins with the' : 'Marks labelled Initial are the'} best marks known when GOMU began keeping records, based largely on data obtained from statisticians Andy Milroy and Sahishnu Szczesiul.` : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
   (cat === 'overall' && f.kind === 'standard' && list.length > 1 ? `<div class="pchart"><svg id="pchart" role="img" aria-label="Step chart of the world record over time"></svg><div class="ctip" hidden></div></div>` : '') +
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${pendRows}${rows}</tbody>`, 'Record progression', pendRows ? 'newest first · pending claims at the top, in grey' : 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
@@ -266,6 +269,84 @@ const secs = t => { const m = t.match(/(?:(\d+)d )?(\d+):(\d+):(\d+)/); return (
 const dur = s => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
   return (d ? d + 'd ' : '') + [h, m, x].map(v => String(v).padStart(2, '0')).join(':'); };
 
+/* ---------- one format's records across the age groups ---------- */
+function agesChart(fid, sex) {
+  const f = F[fid];
+  if (!f || f.kind !== 'standard' || f.age_groups !== 'Y') return notFound();
+  const other = sex === 'W' ? 'M' : 'W';
+  const dist = f.measure === 'distance';
+  const val = m => dist ? +m.km : secs(m.time) / 86400;
+  // the current record (best of any ties) and pending claims for each age group, both sexes
+  const series = s => (D.tables[`${fid}/${s}`] || []).filter(r => r.cat !== 'overall').map(r => ({cat: r.cat,
+    rec: r.current.map(i => M[i])[0] || null, pend: r.pending.map(i => M[i])}));
+  const ovr = s => ((D.tables[`${fid}/${s}`] || []).find(r => r.cat === 'overall') || {current: []}).current.map(i => M[i])[0];
+  const S = {[sex]: series(sex), [other]: series(other)};
+  const cats = [...new Set([...S.W, ...S.M].map(r => +r.cat))].sort((a, b) => a - b).map(String);
+  const fmts = D.formats.filter(x => x.kind === 'standard' && x.age_groups === 'Y');
+  app.innerHTML = `<p class="crumb"><a href="#std-${fid}">Standard records</a></p>
+  <div class="head"><h1>${esc(f.name)} ${SEX[sex]}: records by age group</h1></div>
+  <p class="facts"><span>${fmts.map(x => x.id === fid ? `<b>${esc(x.name)}</b>` : `<a href="${agesHref(x.id, sex)}">${esc(x.name)}</a>`).join(' · ')}</span><a href="${agesHref(fid, other)}">${SEX[other]}</a></p>
+  <p class="note">The current ${f.ratified_by === 'IAU' ? '' : 'GOMU '}record for each age group, with ${SEX[other].toLowerCase()}'s records in grey for comparison and the overall record as a dashed line. ${dist ? 'Higher is better.' : 'Faster times are higher.'} Hollow points are pending claims. Click a point for that age group's progression.</p>
+  <div class="pchart achart"><svg id="achart" role="img" aria-label="${esc(f.name)} ${SEX[sex]} records by age group"></svg><div class="ctip" hidden></div></div>
+  <div class="akey"><span class="k me"><i></i>${SEX[sex]}</span><span class="k them"><i></i>${SEX[other]}</span><span class="k ov"><i></i>Overall record</span><span class="k pd"><i></i>Pending</span></div>
+  <section class="fmt">${stdTable(f, sex)}</section>`;
+  const svg = document.getElementById('achart'), tip = svg.parentNode.querySelector('.ctip');
+  const pts = [];   // every drawn point, for hover: [x, y, mark, sex, cat, pending]
+  chartDraw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight, pl = 54, pr = 14, pt = 14, pb = 28;
+    const vals = [sex, other].flatMap(s => [...S[s].flatMap(r => [r.rec, ...r.pend]), ovr(s)]).filter(Boolean).map(val);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const span = Math.max(hi - lo, dist ? 10 : .5); lo -= span * .06; hi += span * .06;
+    const step = (W - pl - pr) / cats.length;
+    // times run downward so that better marks sit higher, as they do for distances
+    const X = c => pl + (cats.indexOf(c) + .5) * step, Y = v => pt + (dist ? 1 - (v - lo) / (hi - lo) : (v - lo) / (hi - lo)) * (H - pt - pb);
+    const nice = r => [.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(n => r / n <= 6) || 1000;
+    const ys = nice(hi - lo);
+    let g = '';
+    for (let v = Math.ceil(lo / ys) * ys; v <= hi; v += ys) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${dist ? v + ' km' : v + ' days'}</text>`;
+    cats.forEach(c => g += `<text x="${X(c)}" y="${H - 8}" text-anchor="middle">${W < 520 ? c : sex + c}</text>`);
+    pts.length = 0;
+    // other sex first, underneath; then this sex on top
+    for (const s of [other, sex]) {
+      const cls = s === sex ? 'me' : 'them', o = ovr(s);
+      if (o) g += `<line class="ovl ${cls}" x1="${pl}" x2="${W - pr}" y1="${Y(val(o))}" y2="${Y(val(o))}"/>` +
+        (s === sex ? `<text class="ovt" x="${W - pr}" y="${Y(val(o)) - 6}" text-anchor="end">Overall ${esc(dist ? o.km + ' km' : o.time)}</text>` : '');
+      const rs = S[s].filter(r => r.rec && cats.includes(r.cat));
+      // join neighbouring age groups only; a missing group breaks the line
+      let d = '';
+      rs.forEach((r, i) => { const adj = i && cats.indexOf(r.cat) === cats.indexOf(rs[i - 1].cat) + 1; d += `${adj ? 'L' : 'M'}${X(r.cat)},${Y(val(r.rec))}`; });
+      g += `<path class="aline ${cls}" d="${d}"/>`;
+      for (const r of S[s]) {
+        for (const m of r.pend) { pts.push([X(r.cat), Y(val(m)), m, s, r.cat, true]); g += `<circle class="apend ${cls}" cx="${X(r.cat)}" cy="${Y(val(m))}" r="${s === sex ? 5 : 4}"/>`; }
+        if (r.rec) { pts.push([X(r.cat), Y(val(r.rec)), r.rec, s, r.cat, false]); g += `<circle class="adot ${cls}" cx="${X(r.cat)}" cy="${Y(val(r.rec))}" r="${s === sex ? 5.5 : 4}"/>`; }
+      }
+    }
+    svg.innerHTML = g + '<circle class="aring" r="9" cx="-99" cy="-99"/>';
+  };
+  const near = e => { const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    let best = null, bd = 26 * 26;
+    // this sex wins ties, so its point is picked when the two overlap
+    for (const p of pts) { const dd = (p[0] - x) ** 2 + (p[1] - y) ** 2 - (p[3] === sex ? 40 : 0); if (dd < bd) { bd = dd; best = p; } }
+    return best; };
+  const show = e => {
+    const p = near(e), ring = svg.querySelector('.aring');
+    if (!p) { tip.hidden = true; ring.setAttribute('cx', -99); svg.style.cursor = ''; return; }
+    const [x, y, m, s, c, pend] = p;
+    ring.setAttribute('cx', x); ring.setAttribute('cy', y); ring.setAttribute('class', 'aring ' + (s === sex ? 'me' : 'them'));
+    svg.style.cursor = 'pointer';
+    tip.innerHTML = `<b>${esc(s + c)}${pend ? ' · pending' : ''}</b><br>${esc(dist ? `${m.km} km · ${m.mi} mi` : m.time)}<br>${esc(A[m.a].name)}${m.age != null ? `, ${m.age}` : ''}<br><span>${esc(dates(m))}</span>`;
+    tip.hidden = false;
+    const W = svg.clientWidth, w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = (x + 14 + w <= W ? x + 14 : Math.max(x - 14 - w, 0)) + 'px';
+    tip.style.top = Math.max(y - h / 2, -10) + 'px';
+  };
+  svg.onpointermove = show;
+  svg.onpointerleave = () => { tip.hidden = true; svg.querySelector('.aring')?.setAttribute('cx', -99); };
+  svg.onclick = e => { const p = near(e); if (p) location.hash = progHref(fid, p[3], p[4]); };
+  svg.style.setProperty('--sx', `var(--ttl${sex})`); document.querySelector('.akey').style.setProperty('--ttlCur', `var(--ttl${sex})`);
+  chartRO.observe(svg); chartDraw();
+}
+
 function notFound() { app.innerHTML = '<h1>Not found</h1><p><a href="#standard">Back to the records</a></p>'; }
 
 /* ---------- routing ---------- */
@@ -279,6 +360,7 @@ function route() {
   else if (/^ns-\d+(d|mi|km)$/.test(h) && F[h]) { tab = 'nonstandard'; nonstandard(h); }
   else if ((m = h.match(/^athlete-(.+)$/))) { tab = ''; athlete(m[1]); }
   else if ((m = h.match(/^age-([WM])(\d+)$/))) ageGroup(m[1], m[2]);
+  else if ((m = h.match(/^ages-(.+)-([WM])$/))) agesChart(m[1], m[2]);
   else if ((m = h.match(/^prog-(.+)-([WM])-(overall|\d+)$/))) { tab = F[m[1]]?.kind === 'nonstandard' ? 'nonstandard' : 'standard'; progression(m[1], m[2], m[3]); }
   else notFound();
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
