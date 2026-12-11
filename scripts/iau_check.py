@@ -89,14 +89,15 @@ def ours():
     ath = {a["id"]: a for a in csv.DictReader(open(ROOT / "data/athletes.csv", encoding="utf-8"))}
     best = {}
     for m in csv.DictReader(open(ROOT / "data/marks.csv", encoding="utf-8")):
-        if m["format"] not in ("48h", "6d") or m["status"] == "Pending":
+        if m["format"] not in ("48h", "6d") or m["status"] in ("Pending", "pre-GOMU"):
             continue
         a = ath[m["athlete"]]
         km = float(m["mark"].split()[0]) * (1.609344 if m["mark"].endswith("mi") else 1)
         cats = []
         if m["overall"] == "Y":
             cats.append("overall")
-        if a["dob"] and m["start"]:
+        # age group needs a full birth date and start date; a year alone can be ambiguous
+        if len(a["dob"]) == 10 and len(m["start"]) == 10:
             y, mo, d = map(int, a["dob"].split("-"))
             sy, smo, sd = map(int, m["start"].split("-"))
             age = sy - y - ((smo, sd) < (mo, d))
@@ -112,8 +113,8 @@ def ours():
 def main():
     html = Path(sys.argv[1]).read_text(encoding="utf-8") if len(sys.argv) > 1 else \
         urllib.request.urlopen(URL, timeout=30).read().decode("utf-8", "replace")
-    m = re.search(r"IAU Records \(updated on ([^)]+)\)", html)
-    print(f"IAU records page: updated {m[1] if m else '(date not found)'}\n")
+    m = re.search(r"IAU Records \(updated on (.+?)\)", html, re.S)
+    print(f"IAU records page: updated {re.sub(r'<[^>]+>|\s+', ' ', m[1]).strip() if m else '(date not found)'}\n")
     iau, mine = iau_records(html), ours()
     if not iau:
         print("Could not find the 48h/6-day tables — the page layout may have changed.")
