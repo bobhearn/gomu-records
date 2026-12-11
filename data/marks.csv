@@ -31,7 +31,6 @@ format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv
 48h,W,maraz-zsuzsanna,364.306,Pending,,HUN,"Cinisello Balsamo, ITA",2026-03-27,2026-03-29,road,,123235,,
 72h,M,kouros-yiannis,591.000,Initial,Y,GRE,"Colac, AUS",1984-11-26,1984-12-02,track,Y,9550,,
 72h,M,schwerk-wolfgang,504.928,GOMU,,GER,"Balatonfüred, HUN",2012-05-09,2012-05-15,road,Y,11212,,
-72h,M,keith-eoin,300.246 mi,Initial,,IRL,"Phoenix, AZ, USA",2012-12-29,2013-01-01,road,,14571,,
 72h,M,schwerk-wolfgang,523.823,GOMU,,GER,"Balatonfüred, HUN",2016-05-07,2016-05-13,road,Y,33289,,
 72h,M,milev-radi,413.361,GOMU,,BUL,"Balatonfüred, HUN",2019-05-09,2019-05-15,road,Y,51538,,
 72h,M,fejes-joseph,523.271,Initial,,USA,"Milwaukee, WI, USA",2019-08-25,2019-09-01,road,Y,107382,,
@@ -711,3 +710,4 @@ ns-500km,W,robinson-eleanor,3d 05:53:46,Initial,Y,GBR,"Colac, AUS",1989-11-13,19
 1000mi,W,khisamutdinova-svetlana-pratishruti,17d 19:38:00,IAU,,RUS,"New York, NY, USA",2004-09-13,2004-10-02,road,,7085,,"IAU age-group record, from IAU tables archived on the Wayback Machine (2013 to 2021)"
 72h,W,brown-viktoria,467.366,GOMU,Y,CAN,"Milwaukee, WI, USA",2022-06-19,2022-06-22,road,Y,81944,,"Superseded record, recovered from the April 2023 records spreadsheet embedded on gomu.org"
 72h,W,barwick-sandra,460.000,Initial,Y,NZL,"Campbelltown, AUS",1990-11-18,1990-11-21,track,Y,4629,,"GOMU's initial record, from the founding records spreadsheet compiled by Sahishnu Szczesiul (November 2021)"
+72h,M,boussiquet-jean-gilles,346 mi,GOMU,,FRA,"La Rochelle, FRA",1985-10-03,1985-10-09,indoor,Y,6828,,"Split from daily totals of 141, 109, and 96 miles, collected from the timer and published in UltraRunning Magazine (found by Mike Dobies); known to the mile only. Replaces GOMU's initial record, Eoin Keith's 300.246 mi (Phoenix, 2012), which it predates"
