@@ -72,7 +72,7 @@ format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv
 6d,W,herron-camille,901.768,IAU,Y,USA,"La Quinta, CA, USA",2024-03-06,2024-03-12,road,,99087,,,
 6d,W,brown-sandra,573.994,IAU,,GBR,"Konstantinovy Lazne, CZE",2024-04-20,2024-04-26,road,,99385,,,
 6d,W,maraz-zsuzsanna,804.946,IAU,,HUN,"Balatonfüred, HUN",2024-09-05,2024-09-11,road,,102923,,,
-6d,W,eckert-megan,970.685,IAU,Y,USA,"Vallon-Pont-d'Arc, FRA",2025-04-28,2025-05-04,road,,109778,,Ratified by IAU in December 2026 (per Bob; not yet on the IAU records page updated 7 Dec 2026),
+6d,W,eckert-megan,970.585,IAU,Y,USA,"Vallon-Pont-d'Arc, FRA",2025-04-28,2025-05-04,road,,109778,,"Ratified by IAU in December 2026 (records page updated 11 Dec 2026). Distance as IAU lists it; DUV has 970.685 km, probably a typo on one side (Bob checking)",
 6d,W,biondic-erlinda,386.243,IAU,,CAN,"Augusta, NJ, USA",2025-05-13,2025-05-19,road,,115911,,,
 6d,W,rex-stine,928.577,IAU,,DEN,"Aabybro, DEN",2025-08-31,2025-09-10,road,Y,123705,,"Listed by IAU as the world best, but Megan Eckert's earlier 970.685 km (Vallon, April 2025) was ratified in December 2026",
 6d,W,eckert-megan,1024.319,Pending,Y,USA,"Balatonfüred, HUN",2026-09-03,2026-09-09,road,,122509,,,
