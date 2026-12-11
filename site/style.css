@@ -179,3 +179,5 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 .akey .k{display:inline-flex;align-items:center;gap:7px}.akey i{display:inline-block;width:18px;height:0;border-top:2.5px solid}
 .akey .me i{border-color:var(--ttlCur)}.akey .them i{border-color:var(--mute);opacity:.5}.akey .ov i{border-top-style:dashed;border-color:var(--ttlCur)}
 .akey .pd i{width:10px;height:10px;border:2px solid var(--ttlCur);border-radius:50%}
+.rec sup.fn{font-size:10px;font-weight:700;color:var(--blue);margin-left:2px;cursor:help}
+.notes{font-size:13px;color:var(--mute);margin:-10px 0 24px;padding-left:22px}.notes li{margin:2px 0}

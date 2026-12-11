@@ -33,7 +33,7 @@ Add one line to `marks.csv`:
 - `status` — `pre-GOMU`, `Initial`, `GOMU`, `IAU` or `Pending`. `pre-GOMU` is a historical world record from Davy Crockett's progressions; it counts only toward the overall world record progression, never toward age groups. An `Initial` mark that is also marked overall but had already lost the overall record when GOMU began (Schwerk's 3100-mile marks, for example) stays `Initial` as an age-group record and is shown as pre-GOMU, a world best, in the overall progression; the build works this out, and its `start` may be just `YYYY` or `YYYY-MM`
 - `overall` — `Y` if it is (or was) an overall record. Age-group records need nothing extra: the age group comes from the athlete's date of birth and the start date.
 - `country` (at the time of the race), `venue`, `start`, `end` (YYYY-MM-DD), `surface` (road/track/indoor), `split` (`Y` for an intermediate mark in a longer race)
-- optional: `duv_event`, `ratified` (date), `notes`
+- optional: `duv_event`, `ratified` (date), `notes` (internal: where the mark came from; not shown on the site), `remark` (shown on the site as a footnote to the mark)
 
 One line covers every table the mark belongs in: a 46-year-old's world record is automatically also the W45 record.
 To ratify a pending mark, change `Pending` to `GOMU`.

@@ -126,7 +126,7 @@ def main():
             status=m["status"], overall=m["overall"].upper() == "Y" or f["kind"] == "nonstandard" or m["status"] == "pre-GOMU",
             country=m["country"] or a["country"], venue=m["venue"], start=m["start"], end=m["end"],
             surface=m["surface"], split=m["split"].upper() == "Y", duv_event=m["duv_event"],
-            ratified=m["ratified"], notes=m["notes"], age=age, ag=ag))
+            ratified=m["ratified"], notes=m["notes"], remark=m.get("remark", ""), age=age, ag=ag))
 
     # ------------------------------------------------ derive records
     by_cat = defaultdict(list)          # (format, sex, cat) -> marks; cat = "overall" or "35"...

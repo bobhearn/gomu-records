@@ -33,11 +33,15 @@ const athLink = id => `<a href="#athlete-${esc(id)}">${esc(A[id].name)}</a>`;
 const venue = m => m.duv_event ? `<a class="race" href="https://statistik.d-u-v.org/getresultevent.php?event=${encodeURIComponent(m.duv_event)}" target="_blank" rel="noopener" title="Race results on DUV">${esc(m.venue)}</a>` : esc(m.venue);
 const status = (m, overall) => { const s = overall && m.wb ? 'pre-GOMU' : m.status; return `<span class="st ${esc(s)}">${esc(s)}</span>`; };
 const surface = m => `${esc(m.surface || '')}${m.split ? ' <span class="split">split</span>' : ''}`;
-const markCells = (f, m) => f.measure === 'distance'
-  ? `<td class="n">${esc(m.km)}</td><td class="n">${esc(m.mi)}</td>`
-  : `<td class="n">${esc(m.time)}</td>`;
+const markCells = (f, m, ref = '') => f.measure === 'distance'
+  ? `<td class="n">${esc(m.km)}${ref}</td><td class="n">${esc(m.mi)}</td>`
+  : `<td class="n">${esc(m.time)}${ref}</td>`;
 const markHead = f => f.measure === 'distance' ? '<th class="n">km</th><th class="n">mi</th>' : '<th class="n">Time</th>';
 const markText = (f, m) => f.measure === 'distance' ? `${m.km} km · ${m.mi} mi` : m.time;
+// footnotes: a mark's public remark, numbered per table and listed under it
+let noteList = [];
+const noteRef = m => { const n = m.remark; if (!n) return ''; let k = noteList.indexOf(n); if (k < 0) k = noteList.push(n) - 1; return `<sup class="fn" title="${esc(n)}">${k + 1}</sup>`; };
+const notesHtml = () => { const h = noteList.length ? `<ol class="notes">${noteList.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : ''; noteList = []; return h; };
 const wrap = (t, title, note = '', cls = '') => `<div class="scroll"><table class="rec ${cls}">${t.replace('<thead>', `<thead><tr class="ttl"><th colspan="20"><span>${title}</span>${note ? `<small>${note}</small>` : ''}</th></tr>`)}</table></div>`;
 
 /* ---------- standard records ---------- */
@@ -58,11 +62,11 @@ function stdTable(f, sex) {
   const note = (f.ratified_by === 'IAU' ? 'GOMU follows IAU ratification' : 'Ratified by GOMU') + (f.age_groups === 'Y' ? '' : ' · no age-group records');
   const chartBtn = f.age_groups === 'Y' ? `<a class="chartbtn" href="${agesHref(f.id, sex)}" title="Chart of the records across age groups" aria-label="Chart of ${esc(f.name)} ${SEX[sex]} records across age groups">${CHART_ICON}</a>` : '';
   return `<div class="anchor" id="std-${f.id}-${sex}"></div>` + wrap(`<thead><tr><th>Category</th>${markHead(f)}<th>Athlete</th><th>Nat.</th><th>Born</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
-    `<a href="${progHref(f.id, sex, 'overall')}">${esc(f.name)} ${SEX[sex]}</a>${chartBtn}`, note, sex);
+    `<a href="${progHref(f.id, sex, 'overall')}">${esc(f.name)} ${SEX[sex]}</a>${chartBtn}`, note, sex) + notesHtml();
 }
 function stdRow(f, m, cat, cls) {
   const a = A[m.a];
-  return `<tr class="${cls}">${cat}${markCells(f, m)}<td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="nw">${esc(born(a))}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+  return `<tr class="${cls}">${cat}${markCells(f, m, noteRef(m))}<td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="nw">${esc(born(a))}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
 }
 function standard(jump) {
   const fs = D.formats.filter(f => f.kind === 'standard');
@@ -93,13 +97,13 @@ function nonstandard(jump) {
         [...r.current.map(id => [sex, M[id], '']), ...r.pending.map(id => [sex, M[id], ' pend'])]));
       rs.forEach(([sex, m, cls], i) => {
         body += `<tr class="s${sex}${cls}${i === 0 ? ' grp' : ''}"${i === 0 ? ` id="${f.id}"` : ''}>${i === 0 ? `<td class="cat" rowspan="${rs.length}">${esc(f.name)}</td>` : ''}
-          <td class="sx"><a href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m)}
+          <td class="sx"><a href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m, noteRef(m))}
           <td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
       });
     });
     return `<section class="fmt" id="ns-${g.toLowerCase()}">` +
       wrap(`<thead><tr><th>Mark at</th><th></th>${markHead(gf[0])}<th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
-        `Marks at every ${g === 'Days' ? 'day' : g === 'Miles' ? '100 miles' : '100 km'}`, 'Ratified by GOMU', 'grouped') + '</section>';
+        `Marks at every ${g === 'Days' ? 'day' : g === 'Miles' ? '100 miles' : '100 km'}`, 'Ratified by GOMU', 'grouped') + notesHtml() + '</section>';
   }).join('');
   if (jump) document.getElementById(jump)?.scrollIntoView();
 }
@@ -129,10 +133,10 @@ function ageGroup(sex, cat) {
   <nav class="index ages">${ageNav(sex + cat)}</nav>
   <p class="note">The current record in each standard format for this age group, by age on the first day of the race. Click a format for its progression.</p>
   <section class="fmt">` + wrap(`<thead><tr><th>Format</th><th class="n">Mark</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Status</th></tr></thead><tbody>${body}</tbody>`,
-    `${SEX[sex]} ${esc(cat)}–${+cat + 4}`, 'records in every standard format', sex) + '</section>';
+    `${SEX[sex]} ${esc(cat)}–${+cat + 4}`, 'records in every standard format', sex) + notesHtml() + '</section>';
 }
 function ageRow(f, m, fmt, cls) {
-  return `<tr class="${cls}">${fmt}<td class="n nw">${esc(markText(f, m))}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${status(m)}</td></tr>`;
+  return `<tr class="${cls}">${fmt}<td class="n nw">${esc(markText(f, m))}${noteRef(m)}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${status(m)}</td></tr>`;
 }
 
 /* ---------- athlete ---------- */
@@ -156,7 +160,7 @@ function athlete(id) {
         `<a class="old" href="${progHref(m.f, m.sex, c)}">${esc(lab(c))}</a>`).join(' ');
     const fmtHref = f.kind === 'standard' ? `#std-${f.id}-${m.sex}` : `#${f.id}`;
     return `<tr class="${m.status === 'Pending' ? 'pend' : ''}"><td class="nw fmtl"><a href="${fmtHref}" title="Current records for this format">${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)}</a></td><td class="nw">${catHtml}</td>
-      <td class="n nw">${esc(markText(f, m))}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
+      <td class="n nw">${esc(markText(f, m))}${noteRef(m)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
   }).join('');
   const duvIds = (a.duv || '').split(/\s+/).filter(Boolean);
   const duv = duvIds.length ? duvIds.map((d, i) => `<a href="https://statistik.d-u-v.org/getresultperson.php?runner=${encodeURIComponent(d)}" target="_blank" rel="noopener">${i ? 'DUV (second entry)' : 'DUV results'} ↗</a>`).join('') : '<span>DUV profile not yet linked</span>';
@@ -165,7 +169,7 @@ function athlete(id) {
   <p class="facts"><span><b>${esc(countries || a.country)}</b></span><span>${SEX[a.sex]}</span>${a.dob ? `<span>Born <b>${esc(born(a))}</b></span>` : ''}${duv}</p>
   <section class="fmt">` +
   wrap(`<thead><tr><th>Format</th><th>Records</th><th class="n">Mark</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`,
-    'Marks', 'bold = current record · plain = superseded', a.sex) + '</section>';
+    'Marks', 'bold = current record · plain = superseded', a.sex) + notesHtml() + '</section>';
 }
 
 /* ---------- progression ---------- */
@@ -182,18 +186,18 @@ function progression(fid, sex, cat) {
     const prev = arr[i + 1];
     let imp = '';
     if (prev) imp = f.measure === 'distance' ? `+${(m.km - prev.km).toFixed(3)} km · +${(m.mi - prev.mi).toFixed(3)} mi` : `−${dur(secs(prev.time) - secs(m.time))}`;
-    return `<tr class="${i === 0 ? 'ovr' : ''}" data-k="${arr.length - 1 - i}"><td class="nw">${esc(dates(m))}</td>${markCells(f, m)}<td class="n mute nw">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
+    return `<tr class="${i === 0 ? 'ovr' : ''}" data-k="${arr.length - 1 - i}"><td class="nw">${esc(dates(m))}</td>${markCells(f, m, noteRef(m))}<td class="n mute nw">${imp}</td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td>${status(m, cat === 'overall')}</td></tr>`;
   }).join('');
   // pending claims that would beat the current record: shown first, set apart, not counted in the progression
   const pendIds = ((D.tables[`${fid}/${sex}`] || []).find(r => r.cat === cat) || {}).pending || [];
-  const pendRows = pendIds.map(i => M[i]).map(m => `<tr class="pend"><td class="nw">${esc(dates(m))}</td>${markCells(f, m)}<td></td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td>${status(m)}</td></tr>`).join('');
+  const pendRows = pendIds.map(i => M[i]).map(m => `<tr class="pend"><td class="nw">${esc(dates(m))}</td>${markCells(f, m, noteRef(m))}<td></td><td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td>${status(m)}</td></tr>`).join('');
   app.innerHTML = `<p class="crumb"><a href="${back}">${f.kind === 'standard' ? 'Standard records' : 'Non-standard marks'}</a></p>
   <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>
   ${cur ? `<div><div class="big">${esc(f.measure === 'distance' ? cur.km + ' km' : cur.time)}</div>${f.measure === 'distance' ? `<div class="big2">${esc(cur.mi)} mi</div>` : ''}<div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
   <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}${f.kind === 'standard' && f.age_groups === 'Y' ? `<a href="${agesHref(fid, sex)}">Chart across age groups</a>` : ''}</p>
   <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU' || (cat === 'overall' && m.wb)) ? ' Marks labelled pre-GOMU were world records before GOMU began keeping records. Most come from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year. Others are GOMU initial age-group records that had already lost the overall record when GOMU began.' : ''}${list.some(m => m.status === 'Initial') ? ` ${cat !== 'overall' ? 'Age-group history begins with the' : 'Marks labelled Initial are the'} best marks known when GOMU began keeping records, based largely on data obtained from statisticians Andy Milroy and Sahishnu Szczesiul.` : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
   (cat === 'overall' && f.kind === 'standard' && list.length > 1 ? `<div class="pchart"><svg id="pchart" role="img" aria-label="Step chart of the world record over time"></svg><div class="ctip" hidden></div></div>` : '') +
-  (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${pendRows}${rows}</tbody>`, 'Record progression', pendRows ? 'newest first · pending claims at the top, in grey' : 'newest first', sex)}</section>` : '<p>No ratified record in this category yet.</p>');
+  (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${pendRows}${rows}</tbody>`, 'Record progression', pendRows ? 'newest first · pending claims at the top, in grey' : 'newest first', sex)}${notesHtml()}</section>` : '<p>No ratified record in this category yet.</p>');
   progChart(list, f, sex, pendIds.map(i => M[i]));
 }
 // put the label where the line can't be: a rising record line leaves the lower right and upper left of any point empty
