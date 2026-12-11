@@ -62,7 +62,7 @@ a{color:inherit}
 #hits small{color:var(--mute)}
 
 /* page heads */
-.hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);min-height:clamp(150px,22vw,280px);background-size:cover;background-position:center 40%;display:flex;align-items:flex-end;position:relative;margin-bottom:18px}
+.hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);min-height:clamp(150px,31.25vw,440px);background-size:cover;background-position:center 30%;display:flex;align-items:flex-end;position:relative;margin-bottom:18px}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0/.62),rgb(0 0 0/.05) 65%)}
 .hero h1{position:relative;color:#fff;margin:0 auto;padding:0 max(4vw,16px) 18px;width:100%;max-width:1240px;text-shadow:0 2px 8px rgb(0 0 0/.45)}
 h1{font:500 clamp(34px,4.5vw,48px)/1.05 var(--hfont);letter-spacing:-.005em;margin:28px 0 8px;color:var(--ink)}
