@@ -390,7 +390,8 @@ route();
 
 /* ---------- search ---------- */
 const q = document.getElementById('q'), hits = document.getElementById('hits');
-const idx = Object.entries(A).map(([id, a]) => ({id, a, t: fold(a.name).split(/[^a-z0-9]+/).filter(Boolean)}));
+// other names an athlete raced or is known under (aliases in athletes.csv) also find them
+const idx = Object.entries(A).map(([id, a]) => ({id, a, t: fold(a.name + ' ' + (a.aka || '')).split(/[^a-z0-9]+/).filter(Boolean)}));
 let sel = 0;
 function search() {
   const terms = fold(q.value).split(/[^a-z0-9]+/).filter(Boolean);

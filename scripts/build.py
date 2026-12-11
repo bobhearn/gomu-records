@@ -210,7 +210,8 @@ def main():
         updated=date.today().isoformat(),
         formats=formats,
         athletes={k: dict(name=a["name"], sex=a["sex"], country=a["country"], duv=a["duv_id"],
-                          dob=(a["dob"] if SHOW_DOB == "full" else a["dob"][:4]), marks=a["marks"])
+                          dob=(a["dob"] if SHOW_DOB == "full" else a["dob"][:4]), marks=a["marks"],
+                          **({"aka": a["aliases"]} if a.get("aliases") else {}))
                   for k, a in athletes.items()},
         marks=[{k: v for k, v in m.items() if k not in ("line", "val") and not (v is None or v is False or v == "" or v == [])}
                for m in marks],
