@@ -38,9 +38,9 @@ const markCells = (f, m, ref = '') => f.measure === 'distance'
   : `<td class="n">${esc(m.time)}${ref}</td>`;
 const markHead = f => f.measure === 'distance' ? '<th class="n">km</th><th class="n">mi</th>' : '<th class="n">Time</th>';
 const markText = (f, m) => f.measure === 'distance' ? `${m.km} km · ${m.mi} mi` : m.time;
-// footnotes: a mark's public remark, numbered per table and listed under it
+// footnotes: a mark's notes, numbered per table and listed under it
 let noteList = [];
-const noteRef = m => { const n = m.remark; if (!n) return ''; let k = noteList.indexOf(n); if (k < 0) k = noteList.push(n) - 1; return `<sup class="fn" title="${esc(n)}">${k + 1}</sup>`; };
+const noteRef = m => { const n = m.notes; if (!n) return ''; let k = noteList.indexOf(n); if (k < 0) k = noteList.push(n) - 1; return `<sup class="fn" title="${esc(n)}">${k + 1}</sup>`; };
 const notesHtml = () => { const h = noteList.length ? `<ol class="notes">${noteList.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : ''; noteList = []; return h; };
 const wrap = (t, title, note = '', cls = '') => `<div class="scroll"><table class="rec ${cls}">${t.replace('<thead>', `<thead><tr class="ttl"><th colspan="20"><span>${title}</span>${note ? `<small>${note}</small>` : ''}</th></tr>`)}</table></div>`;
 

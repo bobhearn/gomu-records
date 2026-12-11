@@ -1,4 +1,4 @@
-format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv_event,ratified,notes,remark
+format,sex,athlete,mark,status,overall,country,venue,start,end,surface,split,duv_event,ratified,source,notes
 48h,M,mainix-gilbert,425.125,IAU,,FRA,"Surgères, FRA",1993-05-07,1993-05-09,track,,4616,,,
 48h,M,kouros-yiannis,473.495,IAU,Y,GRE,"Surgères, FRA",1996-05-03,1996-05-05,track,,2117,,,
 48h,M,kouros-yiannis,433.095,IAU,,GRE,"Ronne, DEN",2008-05-23,2008-05-25,road,,1431,,,
