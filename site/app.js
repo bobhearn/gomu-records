@@ -115,7 +115,7 @@ function ageCats(sex) {
   for (const [k, rows] of Object.entries(D.tables)) if (k.endsWith('/' + sex)) rows.forEach(r => r.cat !== 'overall' && cs.add(+r.cat));
   return [...cs].sort((a, b) => a - b).map(String);
 }
-const ageNav = (cur) => ['W', 'M'].map(sex => `<span><b>${SEX[sex]}</b> ${ageCats(sex).map(c =>
+const ageNav = (cur) => ['W', 'M'].map(sex => `<span class="sx-${sex}"><b>${SEX[sex]}</b> ${ageCats(sex).map(c =>
   sex + c === cur ? `<b class="on">${sex}${c}</b>` : `<a href="${ageHref(sex, c)}">${sex}${c}</a>`).join(' · ')}</span>`).join('');
 function ageGroup(sex, cat) {
   const fs = D.formats.filter(f => f.kind === 'standard' && f.age_groups === 'Y');
@@ -194,7 +194,7 @@ function progression(fid, sex, cat) {
   app.innerHTML = `<p class="crumb"><a href="${back}">${f.kind === 'standard' ? 'Standard records' : 'Non-standard marks'}</a></p>
   <div class="head"><h1>${esc(f.kind === 'standard' ? f.name : 'Mark at ' + f.name)} ${SEX[sex]}: ${esc(cat === 'overall' && f.kind !== 'standard' ? 'best mark' : catLabel(f, sex, cat))}</h1>
   ${cur ? `<div><div class="big">${esc(f.measure === 'distance' ? cur.km + ' km' : cur.time)}</div>${f.measure === 'distance' ? `<div class="big2">${esc(cur.mi)} mi</div>` : ''}<div class="mute">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div>` : ''}</div>
-  <p class="facts">${others ? `<span>${others}</span>` : ''}<a href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}${f.kind === 'standard' && f.age_groups === 'Y' ? `<a href="${agesHref(fid, sex)}">Chart across age groups</a>` : ''}</p>
+  <p class="facts">${others ? `<span class="sx-${sex}">${others}</span>` : ''}<a class="sx-${other}" href="${progHref(fid, other, cat)}">${SEX[other]}</a>${f.kind === 'standard' && cat !== 'overall' ? `<a class="sx-${sex}" href="${ageHref(sex, cat)}">All ${sex}${esc(cat)} records</a>` : ''}${f.kind === 'standard' && f.age_groups === 'Y' ? `<a class="sx-${sex}" href="${agesHref(fid, sex)}">Chart across age groups</a>` : ''}</p>
   <p class="note">Progression of ratified records, newest first.${list.some(m => m.status === 'pre-GOMU' || (cat === 'overall' && m.wb)) ? ' Marks labelled pre-GOMU were world records before GOMU began keeping records. Most come from the progressions compiled by Davy Crockett (<a href="https://ultrarunninghistory.com" target="_blank" rel="noopener">ultrarunninghistory.com</a>); marks from the 1800s are in miles and dated only to the month or year. Others are GOMU initial age-group records that had already lost the overall record when GOMU began.' : ''}${list.some(m => m.status === 'Initial') ? ` ${cat !== 'overall' ? 'Age-group history begins with the' : 'Marks labelled Initial are the'} best marks known when GOMU began keeping records, based largely on data obtained from statisticians Andy Milroy and Sahishnu Szczesiul.` : cat !== 'overall' ? ' Age-group history begins with the best marks known when GOMU began keeping records.' : ''}</p>` +
   (cat === 'overall' && f.kind === 'standard' && list.length > 1 ? `<div class="pchart"><svg id="pchart" role="img" aria-label="Step chart of the world record over time"></svg><div class="ctip" hidden></div></div>` : '') +
   (rows ? `<section class="fmt">${wrap(`<thead><tr><th>Dates</th>${markHead(f)}<th class="n">Improvement</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Status</th></tr></thead><tbody>${pendRows}${rows}</tbody>`, 'Record progression', pendRows ? 'newest first · pending claims at the top, in grey' : 'newest first', sex)}${notesHtml()}</section>` : '<p>No ratified record in this category yet.</p>');
@@ -289,7 +289,7 @@ function agesChart(fid, sex) {
   const fmts = D.formats.filter(x => x.kind === 'standard' && x.age_groups === 'Y');
   app.innerHTML = `<p class="crumb"><a href="#std-${fid}">Standard records</a></p>
   <div class="head"><h1>${esc(f.name)} ${SEX[sex]}: records by age group</h1></div>
-  <p class="facts"><span>${fmts.map(x => x.id === fid ? `<b>${esc(x.name)}</b>` : `<a href="${agesHref(x.id, sex)}">${esc(x.name)}</a>`).join(' · ')}</span><a href="${agesHref(fid, other)}">${SEX[other]}</a></p>
+  <p class="facts"><span class="sx-${sex}">${fmts.map(x => x.id === fid ? `<b>${esc(x.name)}</b>` : `<a href="${agesHref(x.id, sex)}">${esc(x.name)}</a>`).join(' · ')}</span><a class="sx-${other}" href="${agesHref(fid, other)}">${SEX[other]}</a></p>
   <p class="note">The current ${f.ratified_by === 'IAU' ? '' : 'GOMU '}record for each age group, with ${SEX[other].toLowerCase()}'s records in grey for comparison and the overall record as a dashed line. ${dist ? 'Higher is better.' : 'Faster times are higher.'} Hollow points are pending claims. Click a point for that age group's progression.</p>
   <div class="pchart achart"><svg id="achart" role="img" aria-label="${esc(f.name)} ${SEX[sex]} records by age group"></svg><div class="ctip" hidden></div></div>
   <div class="akey"><span class="k me"><i></i>${SEX[sex]}</span><span class="k them"><i></i>${SEX[other]}</span><span class="k ov"><i></i>Overall record</span><span class="k pd"><i></i>Pending</span></div>

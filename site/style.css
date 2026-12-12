@@ -4,7 +4,7 @@
    COLOUR white page, IAU dark blue #236fa1 frame and bar, light blue #c2e0f4, warm grey #f0eeec stripes
    TYPE Barlow Condensed (bar, headings) + Montserrat (tables, text)
    LAYOUT blue bar with tabs and search; title + format index; tables stacked full width; phone scrolls tables sideways */
-:root{--tM:var(--sky);--tW:var(--green);--rM:var(--sky);--rW:var(--green);--frame:3px solid var(--blue);--ttlM:transparent;--ttlW:transparent;--ttlN:transparent;--ttl-ink:var(--ink);--ttl-note:var(--mute);--headbg:var(--stripe);--barline:var(--sky);--bar-ink:#fff;--hfont:"Barlow Condensed",Helvetica,sans-serif;--bfont:Montserrat,Helvetica,Arial,sans-serif;color-scheme:light;--bg:#fff;--ink:#111;--mute:#5d6670;--blue:#236fa1;--bar:#236fa1;--sky:#c2e0f4;--green:#bfedd2;--stripe:#f0eeec;--rule:#d8d4cf;--pend:#6a7178;--hit:#e3f1fb}
+:root{--lkW:var(--blue);--lkM:var(--blue);--tM:var(--sky);--tW:var(--green);--rM:var(--sky);--rW:var(--green);--frame:3px solid var(--blue);--ttlM:transparent;--ttlW:transparent;--ttlN:transparent;--ttl-ink:var(--ink);--ttl-note:var(--mute);--headbg:var(--stripe);--barline:var(--sky);--bar-ink:#fff;--hfont:"Barlow Condensed",Helvetica,sans-serif;--bfont:Montserrat,Helvetica,Arial,sans-serif;color-scheme:light;--bg:#fff;--ink:#111;--mute:#5d6670;--blue:#236fa1;--bar:#236fa1;--sky:#c2e0f4;--green:#bfedd2;--stripe:#f0eeec;--rule:#d8d4cf;--pend:#6a7178;--hit:#e3f1fb}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1720;--ink:#e8edf2;--mute:#98a4b0;--blue:#4b9bd1;--bar:#123a57;--sky:#16324a;--green:#17402c;--stripe:#1c242d;--rule:#2a3644;--pend:#8e9aa6;--hit:#1d3c57}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f1720;--ink:#e8edf2;--mute:#98a4b0;--blue:#4b9bd1;--bar:#123a57;--sky:#16324a;--green:#17402c;--stripe:#1c242d;--rule:#2a3644;--pend:#8e9aa6;--hit:#1d3c57}
 *{box-sizing:border-box;min-width:0}
@@ -135,11 +135,11 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 .printonly{display:none}
 @media(max-width:600px){table.rec{font-size:13px}.rec td,.rec th{padding:5px 6px}.rec tr.ttl span{font-size:20px}.rec tr.ttl small{float:none;display:block;margin:2px 0 0}.search{flex-basis:100%}}
 /* ---- Track style (chosen Dec 2026): charcoal with track red and lane blue; bold condensed capitals ---- */
-:root[data-style=track]{--bar:#17181c;--barline:#d8402b;--blue:#b8341f;--tM:#fff;--tW:#fff;--rM:#eef3f9;--rW:#fcefec;--frame:0;--ttlM:#1f5f9e;--ttlW:#c43a24;--ttlN:#17181c;--ttl-ink:#fff;--ttl-note:rgb(255 255 255/.85);--stripe:#f6f5f3;--headbg:#ebeae7;--hit:#fbe9e5}
+:root[data-style=track]{--lkW:#b8341f;--lkM:#1f5f9e;--bar:#17181c;--barline:#d8402b;--blue:#b8341f;--tM:#fff;--tW:#fff;--rM:#eef3f9;--rW:#fcefec;--frame:0;--ttlM:#1f5f9e;--ttlW:#c43a24;--ttlN:#17181c;--ttl-ink:#fff;--ttl-note:rgb(255 255 255/.85);--stripe:#f6f5f3;--headbg:#ebeae7;--hit:#fbe9e5}
 :root[data-style=track] .rec tr.ttl span,:root[data-style=track] h1,:root[data-style=track] .brand{text-transform:uppercase;font-weight:700;letter-spacing:.01em}
 :root[data-style=track] .rec thead tr:not(.ttl) th{text-transform:uppercase;font-size:12px;letter-spacing:.03em}
 @media(prefers-color-scheme:dark){
-:root[data-style=track]:not([data-theme=light]){--tM:#121a22;--tW:#121a22;--rM:#152131;--rW:#14261a;--stripe:#18212b;--headbg:#1d2833;--blue:#7fb0e6;--hit:#1d3c57}
+:root[data-style=track]:not([data-theme=light]){--lkW:#f0907e;--lkM:#7fb0e6;--tM:#121a22;--tW:#121a22;--rM:#152131;--rW:#14261a;--stripe:#18212b;--headbg:#1d2833;--blue:#7fb0e6;--hit:#1d3c57}
 }
 @media print{
   @page{size:A4 landscape}
@@ -181,3 +181,5 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 .akey .pd i{width:10px;height:10px;border:2px solid var(--ttlCur);border-radius:50%}
 .rec sup.fn{font-size:10px;font-weight:700;color:var(--blue);margin-left:2px;cursor:help}
 .notes{font-size:13px;color:var(--mute);margin:-10px 0 24px;padding-left:22px}.notes li{margin:2px 0}
+/* links that lead to one sex's pages take that sex's colour, as the table title bars do */
+.sx-W a,a.sx-W{color:var(--lkW)}.sx-M a,a.sx-M{color:var(--lkM)}
