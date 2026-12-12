@@ -182,4 +182,4 @@ table.rec.grouped tbody tr.sW{background:var(--rW)}
 .rec sup.fn{font-size:10px;font-weight:700;color:var(--blue);margin-left:2px;cursor:help}
 .notes{font-size:13px;color:var(--mute);margin:-10px 0 24px;padding-left:22px}.notes li{margin:2px 0}
 /* links that lead to one sex's pages take that sex's colour, as the table title bars do */
-.sx-W a,a.sx-W{color:var(--lkW)}.sx-M a,a.sx-M{color:var(--lkM)}
+.sx-W a,a.sx-W,.rec.W td.cat a{color:var(--lkW)}.sx-M a,a.sx-M,.rec.M td.cat a{color:var(--lkM)}

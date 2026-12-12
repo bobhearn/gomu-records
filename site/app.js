@@ -97,7 +97,7 @@ function nonstandard(jump) {
         [...r.current.map(id => [sex, M[id], '']), ...r.pending.map(id => [sex, M[id], ' pend'])]));
       rs.forEach(([sex, m, cls], i) => {
         body += `<tr class="s${sex}${cls}${i === 0 ? ' grp' : ''}"${i === 0 ? ` id="${f.id}"` : ''}>${i === 0 ? `<td class="cat" rowspan="${rs.length}">${esc(f.name)}</td>` : ''}
-          <td class="sx"><a href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m, noteRef(m))}
+          <td class="sx"><a class="sx-${sex}" href="${progHref(f.id, sex, 'overall')}" title="Progression">${sex}</a></td>${markCells(f, m, noteRef(m))}
           <td class="ath">${athLink(m.a)}</td><td>${esc(m.country)}</td><td class="n">${m.age ?? ''}</td><td>${venue(m)}</td><td class="nw">${esc(dates(m))}</td><td>${surface(m)}</td><td>${status(m)}</td></tr>`;
       });
     });
