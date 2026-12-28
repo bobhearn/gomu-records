@@ -151,7 +151,10 @@ def main():
         prog, best_so_far = [], None
         # Same start date: best first (one race, several marks). For historical marks dated only to
         # the year or month, ascending instead, since successive records within that period improved.
-        for m in sorted(rat, key=lambda m: (m["start"] or "", m["val"] if len(m["start"] or "") < 10 else -m["val"])):
+        # Overall progressions go in order of recognition: a mark with a ratification date sorts by that date,
+        # so a mark ratified late (after a lesser, later mark was ratified as the record) follows that mark.
+        rk = lambda m: (m["ratified"] if key[2] == "overall" and m["ratified"] else m["start"]) or ""
+        for m in sorted(rat, key=lambda m: (rk(m), m["val"] if len(rk(m)) < 10 else -m["val"])):
             if best_so_far is None or m["val"] >= best_so_far:
                 prog.append(m["id"])
                 best_so_far = m["val"]
